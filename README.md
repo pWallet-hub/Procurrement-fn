@@ -75,7 +75,7 @@ src/
     admin/              admin area (users, lookups, templates, system health)
     Dashboard.tsx  Help.tsx  NotFound.tsx
   styles/               global stylesheets only: theme.css (design tokens), base, components, layout, forms,
-                        paper.css (paper view + print)
+                        paper/ (paper view + print: index.css lists the files; forms/<code>.css = one form's look)
   lib/                  format + download helpers
 ```
 
@@ -98,7 +98,7 @@ Where to look:
 | colours, fonts, spacing | `styles/theme.css` |
 | a button, card, table, modal... | `components/ui/` |
 | how a field type is edited | `features/forms/fields/` (registered in `features/forms/registry.ts`) |
-| how a form looks as paper / prints | `features/paper/`, `styles/paper.css` (the layout itself comes from the backend) |
+| how a form looks as paper / prints | `styles/paper/forms/<code>.css` for one form (e.g. `tc-10.css`), `styles/paper/` for all; `features/paper/` (the layout itself comes from the backend) |
 | the page that shows any form | `pages/documents/DocumentPage.tsx` |
 | an API call or its types | `api/<resource>.ts`, `api/types.ts` |
 
@@ -152,13 +152,16 @@ preview). The supplier signing page `/sign/:token` uses the same component.
   (section descriptions and field help, with `{advance_percent}` etc. substituted) in two columns, two signature blocks, letterhead footer.
 - The header "date" is the form's first date field unless `date_label` contains "Effective" (that is the form edition date and stays blank).
 
-**Print**: the *Print* button calls `window.print()`; `paper.css` (`@media print`, `@page` A4) hides the app chrome and avoids
+**Print**: the *Print* button calls `window.print()`; `styles/paper/print.css` (`@media print`, `@page` A4) hides the app chrome and avoids
 breaking rows. On phones label/value cells stack and wide tables scroll sideways inside their wrapper.
 
 ### Add or adjust a form layout
 
 1. Normally nothing in the frontend: change the template on the backend (sections/fields/`schema.paper`) and the paper view follows.
-2. To restyle, edit the `--paper-*` tokens at the top of `styles/paper.css` (label shading, header blue, section colour, font, size).
+2. To restyle every form, edit the `--paper-*` tokens at the top of `styles/paper/sheet.css` (label shading, header blue, section colour, font, size).
+   To restyle **one** form, edit (or add) `styles/paper/forms/<code>.css`: its rules start with `.paper[data-form="<code>"]`, so they
+   cannot change another form. Grids and cells named in the backend layout (`name: 'tc-mission'`) are reachable as
+   `[data-grid="tc-mission"]` / `[data-cell="..."]`; `forms/tc-10.css` lists its hooks and keeps its measurements in variables.
 3. To change how a field **type** prints, edit `Values.tsx` (`PaperValue`). To change the section structure (e.g. pair two short
    fields per row), edit `PaperSection` in `PaperForm.tsx`. To add a new layout, add a value to `PaperMeta.layout`, a component next
    to `ContractPaper.tsx` and branch on it at the top of `PaperForm`.
@@ -192,7 +195,7 @@ For every form (PR-01 to TC-10, the contract and the hand-written pages) and the
 3. **Layout** - `components/layout/AppShell.tsx`, `nav.ts`, `styles/layout.css` (sidebar collapses to a drawer with a menu button under 900px); public pages use `PublicLayout`. Brand colour `--color-primary` (AfS green), logo `public/logo.png` (transparent PNG; the sidebar crops its side lines with CSS).
 4. **Case stepper** - `features/cases/Stepper.tsx` and the `.stepper` rules in `layout.css`.
 5. **Signature pad / signing panel** - `features/signing/*`, `.sig-*` and `.slot*` rules in `forms.css`.
-6. **Form look** - `styles/forms.css` (`.form-section`, `.table-field` which turns into cards on phones); **paper view** - `styles/paper.css`.
+6. **Form look** - `styles/forms.css` (`.form-section`, `.table-field` which turns into cards on phones); **paper view** - `styles/paper/` (one file per form under `forms/`).
 7. **Dashboard** - `pages/Dashboard.tsx` (task list with *Review & sign*, open cases); `components/ui/Icon.tsx` is the icon set.
 
 Keep semantic HTML and the label/`aria-describedby` wiring in `components/ui/Field.tsx` when restyling.

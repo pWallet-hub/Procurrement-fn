@@ -1,0 +1,117 @@
+/*
+ * TC-10 Travel Clearance, drawn like the printed form (Procurrement-bn/docs/reference-forms/TRAVEL CLEARANCE - AfSRwa(1).pdf).
+ * Everything here is scoped to this form only: .paper[data-form="TC-10"]. Nothing in this file can change another form.
+ *
+ * Hooks (named in the backend layout, Procurrement-bn/src/templates/definitions/layouts.ts, TC10):
+ *   [data-grid="tc-traveller"]  dashed green "Issued to" box
+ *   [data-grid="tc-mission"]    numbered table 5 to 17; its cells are [data-cell="program"], "funding", "expected-results",
+ *                               "purpose", "supervisor", "destination", "departure", "return", "duration", "transport",
+ *                               "allowance", "accommodation", "total"
+ *   [data-grid="tc-approval"]   "Issued at / Approved By" ([data-cell="issued"]) and the green visa box ([data-cell="host-visa"])
+ * To move or resize something, change the variables first.
+ */
+.paper[data-form="TC-10"] {
+  --tc-green: #70ad47;                 /* dashed box and visa box, as on the form */
+  --tc-serif: 'Times New Roman', Times, 'Liberation Serif', Georgia, serif;
+  --tc-sans: Calibri, Carlito, 'Segoe UI', Arial, sans-serif;   /* table 5 to 17 (Carlito = Calibri's free twin) */
+  --tc-dots: 2px dotted #000;          /* fill-in lines in the serif parts (the form prints dot leaders) */
+  --tc-dots-table: 1.5px dotted #222;  /* fill-in lines in the table 5 to 17 */
+  --tc-line: 1.6em;                    /* one written line in 7. and 8. */
+  --tc-box-inset-left: 3.7%;           /* the dashed box is narrower than the table below it */
+  --tc-box-width: 90.6%;
+  --tc-gap: 0.7cm;                     /* dashed box -> table */
+  --tc-visa-inset-right: 0.55cm;       /* the visa box stops short of the table's right edge */
+
+  padding: 0 0.8cm 0.8cm 1cm;   /* the form's margins: a little wider on the left */
+}
+/* the printed clearance uses larger type than the procurement forms (table text = Calibri 10 pt at A4 width) */
+.paper--layout[data-form="TC-10"] > * { font-size: clamp(0.7rem, 1.86cqi, 0.85rem); }
+
+/* ---- logo, title, subtitle ---- */
+.paper[data-form="TC-10"] .paper__logo { width: 95%; max-width: none; margin: 0 auto; }
+.paper[data-form="TC-10"] .pf-title { margin: -0.05cm 0 0.45cm; }
+.paper[data-form="TC-10"] .pf-title__main { font-family: Arial, Helvetica, 'Liberation Sans', sans-serif; font-size: 1.4em; }
+.paper[data-form="TC-10"] .pf-title__sub { margin-top: 0.2cm; font-size: 1.2em; }
+
+/* ---- fill-in lines: black dots everywhere on this form ---- */
+.paper[data-form="TC-10"] .pf-grid--dots .pf-blank,
+.paper[data-form="TC-10"] .pf-grid--dots .pf-date .pf-blank { border-bottom: var(--tc-dots); }
+.paper[data-form="TC-10"] [data-grid="tc-mission"] .pf-blank,
+.paper[data-form="TC-10"] [data-grid="tc-mission"] .pf-date .pf-blank { border-bottom: var(--tc-dots-table); }
+/* dates print as …/…/20… */
+.paper[data-form="TC-10"] .pf-date .pf-blank { min-width: 1.9em; margin: 0 0.05em; }
+.paper[data-form="TC-10"] .pf-date .pf-blank--year { min-width: 1.6em !important; /* beats layout.css .pf-blank--year */ }
+/* date blanks sit on the text baseline (as the dots do on the form); "20" is printed in front of the year */
+.paper[data-form="TC-10"] .pf-grid .pf-date .pf-blank { vertical-align: baseline; height: 0.9em; }
+.paper[data-form="TC-10"] .pf-date .pf-blank--year { position: relative; margin-left: 1.1em; }
+.paper[data-form="TC-10"] .pf-date .pf-blank--year::before { content: '20'; position: absolute; right: 100%; bottom: -0.22em; line-height: 1; }
+
+/* ---- "Issued to" box ---- */
+.paper[data-form="TC-10"] [data-grid="tc-traveller"] {
+  width: var(--tc-box-width); margin-left: var(--tc-box-inset-left);
+  border: 1.5px dashed var(--tc-green);
+  font-family: var(--tc-serif); font-size: 1.2em; font-weight: 700; line-height: 1.03;
+}
+.paper[data-form="TC-10"] [data-grid="tc-traveller"] td { padding: 0.25cm 0.4cm 0.05cm; }
+.paper[data-form="TC-10"] [data-grid="tc-traveller"] .pf-v { font-weight: 400; }
+.paper[data-form="TC-10"] .pf-grid-wrap:has([data-grid="tc-mission"]) { margin-top: var(--tc-gap); }
+
+/* ---- table 5 to 17 ---- */
+.paper[data-form="TC-10"] [data-grid="tc-mission"] { font-family: var(--tc-sans); }
+.paper[data-form="TC-10"] [data-grid="tc-mission"] td { padding: 0.12cm 0.3cm; }
+/* label-only lines: the number is regular, the label bold (as printed) */
+.paper[data-form="TC-10"] [data-cell="program"],
+.paper[data-form="TC-10"] [data-cell="funding"] { height: 40pt; vertical-align: bottom; padding-bottom: 0.3cm; padding-left: 0.75cm; }
+.paper[data-form="TC-10"] [data-cell="supervisor"] { height: 38pt; padding-left: 0.6cm; }
+.paper[data-form="TC-10"] [data-cell="destination"] { vertical-align: bottom; padding-bottom: 0.2cm; }
+.paper[data-form="TC-10"] [data-cell="expected-results"],
+.paper[data-form="TC-10"] [data-cell="purpose"] { padding-top: 0.1cm; }
+/* the item number and label are indented together; the written lines start at the left edge */
+.paper[data-form="TC-10"] [data-cell="expected-results"],
+.paper[data-form="TC-10"] [data-cell="purpose"] { text-indent: 1cm; }
+
+/* 7. and 8.: two dotted lines across the whole row when empty */
+.paper[data-form="TC-10"] [data-cell="expected-results"] .pf-blank,
+.paper[data-form="TC-10"] [data-cell="purpose"] .pf-blank {
+  display: block; min-width: 100%; max-width: 100%; /* min/max beat the inline width */
+  height: calc(2 * var(--tc-line)); border-bottom: var(--tc-dots);
+}
+.paper[data-form="TC-10"] [data-cell="expected-results"] .pf-blank::before,
+.paper[data-form="TC-10"] [data-cell="purpose"] .pf-blank::before {
+  content: ''; display: block; height: var(--tc-line); border-bottom: var(--tc-dots);
+}
+
+/* 11, 14, 15, 16, 17: the second line (written below the label) sits centred, blank or filled */
+.paper[data-form="TC-10"] [data-cell="departure"] > br + .pf-blank,
+.paper[data-form="TC-10"] [data-cell="transport"] > br + .pf-blank,
+.paper[data-form="TC-10"] [data-cell="allowance"] > br + .pf-blank,
+.paper[data-form="TC-10"] [data-cell="accommodation"] > br + .pf-blank,
+.paper[data-form="TC-10"] [data-cell="total"] > br + .pf-blank { display: block; margin: 0.3cm auto 0; }
+.paper[data-form="TC-10"] [data-cell="departure"] > br + .pf-blank { margin-top: 0.12cm; }
+.paper[data-form="TC-10"] [data-cell="departure"] > br + .pf-v,
+.paper[data-form="TC-10"] [data-cell="transport"] > br + .pf-v,
+.paper[data-form="TC-10"] [data-cell="allowance"] > br + .pf-v,
+.paper[data-form="TC-10"] [data-cell="accommodation"] > br + .pf-v,
+.paper[data-form="TC-10"] [data-cell="total"] > br + .pf-v { display: block; text-align: center; margin-top: 0.15cm; }
+.paper[data-form="TC-10"] [data-cell="departure"] { padding-left: 0.85cm; }
+.paper[data-form="TC-10"] [data-cell="return"] > .pf-blank:last-child { display: block; margin-top: 0.45cm; }
+.paper[data-form="TC-10"] [data-cell="return"] { padding-top: 0.55cm; }
+.paper[data-form="TC-10"] [data-cell="transport"] { padding-top: 0.55cm; padding-left: 0.1cm; }
+.paper[data-form="TC-10"] [data-cell="duration"] { padding-top: 0.3cm; white-space: nowrap; }
+.paper[data-form="TC-10"] [data-cell="duration"] .pf-blank { min-width: 2.4em; }
+
+/* ---- Issued at / Approved By  +  visa of the hosting institution ---- */
+.paper[data-form="TC-10"] .pf-grid-wrap:has([data-grid="tc-approval"]) { margin-top: 0.3cm; }
+.paper[data-form="TC-10"] [data-grid="tc-approval"] {
+  width: calc(100% - var(--tc-visa-inset-right));
+  font-family: var(--tc-serif); font-size: 1.2em; line-height: 1.2;
+}
+.paper[data-form="TC-10"] [data-cell="issued"] { padding: 0.15cm 0 0 1cm; }
+.paper[data-form="TC-10"] [data-cell="host-visa"] { border: 1.2px solid var(--tc-green); padding: 0.4cm 0.3cm 0.25cm; }
+/* the cell has the size of "(Authorized Name, Signature & Stamp)"; the bold lines are scaled up from it */
+.paper[data-form="TC-10"] [data-cell="host-visa"] { font-size: 0.78em; }
+.paper[data-form="TC-10"] [data-cell="host-visa"] strong { font-size: 1.25em; }
+.paper[data-form="TC-10"] [data-cell="host-visa"] > strong:first-child { font-size: 1.6em; }
+
+/* ---- footer right under the visa box, in the form's serif ---- */
+.paper[data-form="TC-10"] .paper__footer { margin-top: 0.3cm; color: #000; font-family: var(--tc-serif); font-size: 1.05em; }

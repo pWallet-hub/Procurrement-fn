@@ -1,0 +1,23 @@
+/* phones: keep the paper readable instead of shrinking it */
+@media (max-width: 700px) {
+  .paper { padding: var(--space-4); border-radius: var(--radius); --paper-size: 0.875rem; }
+  .pf-header__row { flex-direction: column; }
+  .pf-header__org, .pf-header__title { white-space: normal; }
+  .pf-header__row > div + div { margin-left: 0; margin-top: -1px; }
+  .pf-header__row--top > :first-child,
+  .pf-header__row--bottom > :first-child { flex: none; }
+  .pf-kv, .pf-kv tbody, .pf-kv tr, .pf-kv th, .pf-kv td { display: block; width: 100%; }
+  .pf-kv tr { margin-bottom: -1px; }
+  .pf-kv th, .pf-kv td { border-bottom: 0; }
+  .pf-kv td { border-top: 0; border-bottom: 1px solid var(--paper-line); }
+  .pf-kv__label { width: 100%; }
+  .pf-table { min-width: 30rem; } /* wide tables scroll sideways inside .pf-table-wrap */
+  .pf-sign { grid-template-columns: minmax(0, 1fr); }
+  .pc-clauses { column-count: 1; }
+  .pc-parties { grid-template-columns: 1fr; }
+  .pf-sign--plain { gap: var(--space-4); }
+  .pf-grid { min-width: 34rem; } /* printed grids keep their shape and scroll sideways inside .pf-grid-wrap */
+  .pf-grid--wide { min-width: 44rem; }
+  .paper--layout .paper__logo { width: calc(min(70%, 7cm) + 3rem); min-width: 0; max-width: 100%; }
+}
+

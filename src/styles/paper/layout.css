@@ -1,0 +1,114 @@
+/*
+ * Printed layout (template.schema.paper.blocks, features/paper/PaperBlocks): the body of each form as on the
+ * reference forms. Filled-in values are printed in "ink" (--paper-value) so they stand out from the printed form.
+ */
+.paper--layout { --paper-value: #1f3a68; --paper-heading-blue: #2e74b5; --paper-green-bg: #d8e4bc; container-type: inline-size; overflow-wrap: break-word; hyphens: auto; width: 100%; max-width: 21cm; }
+/* the sheet scales with its column like a page preview (A4 width = full size), never below a readable size */
+.paper--layout > * { font-size: clamp(0.66rem, 1.55cqi, var(--paper-size)); }
+
+/* logo + intro line as in the reference */
+.paper--layout .paper__intro { margin: 0 0 0.04cm; }
+.paper--layout .paper__intro .pf-text { margin: 0; font-weight: 700; font-size: 0.68em; line-height: 1.25; color: #000; }
+
+/* ===== Header: logo + two-row box (matches the supplied AfS-Rwanda form) =====
+   Keep the logo fully visible at the top while the form sits slightly lower and stays within the printable sheet. */
+.paper--layout { padding-top: calc(0.5cm + 1rem); } /* +1rem so the logo is fully visible and everything sits lower */
+.paper--layout .paper__logo {
+  width: calc(clamp(7.2cm, 46%, 9.0cm) + 2.2rem); min-width: 0; max-width: calc(9.0cm + 2.2rem); height: auto;
+  margin: 0.10cm auto 0.12cm; object-fit: contain; opacity: 1; image-rendering: auto;
+}
+
+.pf-header { margin: 0 0 0.04cm; border: 0; color: #000; font-family: Arial, Helvetica, 'Liberation Sans', sans-serif; }
+.pf-header__row { display: flex; align-items: stretch; }
+.pf-header__row + .pf-header__row { margin-top: -1px; }
+.pf-header__row > div { border: 1px solid #000; padding: 0.045cm 0.2cm; min-width: 0; }
+.pf-header__row > div + div { margin-left: -1px; }
+.pf-header__row--top > div { min-height: 0.52cm; }
+.pf-header__row--bottom > div { min-height: 0.6cm; }
+/* row 1 splits at ~47 %, row 2 at ~57 % (as printed) */
+.pf-header__row--top > :first-child { flex: 0 0 47.5%; }
+.pf-header__row--bottom > :first-child { flex: 0 0 57%; }
+.pf-header__row--top > :last-child,
+.pf-header__row--bottom > :last-child { flex: 1 1 0; }
+/* both rows: the same light blue */
+.pf-header .pf-header__row--top > div { background: #D9EAF7 !important; }
+.pf-header .pf-header__row--bottom > div { background: #EEF5FA !important; }
+
+/* left cells: bold black, one line. The organisation keeps its own case ("AfS-Rwanda"), the title is capitals */
+.pf-header__org,
+.pf-header__title { font-weight: 700; color: #000; display: flex; align-items: center; white-space: nowrap; letter-spacing: 0; line-height: 1.1; }
+.pf-header__org { font-size: 0.98em; text-transform: none; }
+.pf-header__title { font-size: 1.02em; text-transform: uppercase; }
+
+/* right cells: FORM code centred, Effective date small and sitting low */
+.pf-header__meta { font-size: 0.8em; font-weight: 700; display: flex; flex-direction: column; justify-content: center; }
+.pf-header__meta--form { font-size: 0.78em; align-items: center; justify-content: center; text-align: center; }
+.pf-header__meta--eff { font-size: 0.68em; font-weight: 400; align-items: flex-start; justify-content: flex-end; padding: 0 0.2cm 0.03cm 0.3cm !important; }
+
+.pf-opt { white-space: nowrap; }
+.pf-opt + .pf-opt { margin-left: 0.5em; }
+.pf-h { margin: 0.1cm 0 0.05cm; font-size: 1.05em; font-weight: 700; line-height: 1.2; letter-spacing: 0; break-after: avoid; font-family: var(--paper-font); }
+.pf-h--caps { text-transform: uppercase; color: #111; }
+.pf-h--blue { color: var(--paper-heading-blue); }
+.pf-h__tail { text-transform: none; font-size: 0.92em; }
+.pf-text { margin: 0.12cm 0 0; }
+.pf-text--note { font-style: italic; font-size: 0.9em; }
+.pf-text--intro { margin: 0; }
+.paper__intro .pf-text { margin: 0; }
+.pf-title { text-align: center; margin: 0 0 0.45cm; }
+.pf-title__main { margin: 0; font-size: 1.5em; font-weight: 700; font-style: italic; text-decoration: underline; letter-spacing: 0.01em; }
+.pf-title__sub { margin: 0.15cm 0 0; font-family: 'Times New Roman', Georgia, serif; font-weight: 700; font-style: italic; }
+
+.pf-grid-wrap { margin-top: 0.02cm; overflow-x: auto; }
+.pf-grid-wrap--attach { margin-top: -1px; }
+.pf-grid { table-layout: fixed; }
+.pf-grid td, .pf-grid th { border: 1px solid var(--paper-line); padding: 0.09cm 0.16cm; vertical-align: middle; font-weight: 400; }
+/* default (solid) frame as on the printed form: thin black outline, same weight as the inner lines */
+.pf-grid--solid { border: 1px solid #000; font-family: var(--paper-font); }
+.pf-grid--solid td, .pf-grid--solid th {
+  border-width: 1px; border-style: solid; border-color: #000;
+  padding: 0.07cm 0.16cm; height: 0.75cm;
+}
+.pf-grid--solid .pf-cell--label {
+  background: #f2f2f2; color: #000;
+  font-size: 0.85em; line-height: 1.2;
+  overflow-wrap: normal; word-break: normal; hyphens: manual; /* words never break mid-word */
+}
+/* fill-in lines are light grey and never run past their cell */
+.pf-grid--solid .pf-blank { border-bottom: 1px solid #a6a6a6; max-width: 100%; vertical-align: bottom; }
+/* a cell holding only a blank gets a full-width rule on its bottom edge */
+.pf-grid--solid td > .pf-blank:only-child { display: block; width: 100% !important; height: 0; margin: 0 auto; }
+.pf-grid--solid td:has(> .pf-blank:only-child) { vertical-align: middle !important; }
+.pf-grid--small td, .pf-grid--small th, .pf-cell--small { font-size: 0.92em; }
+.pf-grid--small .pf-cell--small { font-size: 1em; }
+.pf-grid--dashed { border: 1.5px dashed #8fbf6a; }
+.pf-grid--dashed td, .pf-grid--dashed th { border: 0; }
+.pf-grid--none td, .pf-grid--none th { border: 0; padding-left: 0; }
+.pf-grid--none .pf-cell--box { border: 1px solid var(--paper-line); padding-left: 0.2cm; }
+.pf-cell--label { background: var(--paper-label-bg); font-weight: 700 !important; }
+.pf-cell--head { background: var(--paper-head-bg); font-weight: 700 !important; text-align: left; }
+.pf-cell--note { background: var(--paper-note-bg); }
+.pf-cell--green { background: var(--paper-green-bg); }
+.pf-cell--top { vertical-align: top !important; }
+.pf-cell--right { text-align: right !important; }
+.pf-cell--center { text-align: center !important; }
+.pf-cell--italic { font-style: italic; }
+.pf-cell__sub { font-weight: 400; font-size: 0.86em; margin-top: 0.04cm; }
+.pf-v { color: var(--paper-value, var(--paper-ink)); white-space: pre-wrap; }
+.pf-v--bold { font-weight: 700; }
+.pf-grid .pf-box { margin-right: 0.22em; vertical-align: -0.12em; }
+.pf-grid--dots .pf-blank, .pf-grid--dots .pf-date .pf-blank { border-bottom-style: dotted; border-bottom-width: 2px; }
+.pf-blank--year { min-width: 2.6em !important; }
+.pf-sig { display: inline-block; vertical-align: bottom; max-width: 100%; }
+.pf-sig .pf-sig-img { height: 1.1cm; max-height: 1.1cm; width: auto; max-width: 100%; object-fit: contain; display: inline-block; }
+.pf-grid .pf-sign__status { display: block; margin-top: 0.08cm; }
+
+/* ===== Item tables (C. Office supplies / fees, D. Travel): taller fill-in rows =====
+   Any solid grid with a header row (th) that is not one of the special sections below.
+   Each body row gets +1rem of height (0.5rem top + 0.5rem bottom), on top of whatever height the template sets. */
+.paper--layout { --pf-row-pad: 0.5rem; }
+.pf-grid--solid:has(th.pf-cell--head):not(.pf-grid--review):not(.pf-grid--request):not(.pf-grid--finance) td {
+  padding-top: calc(0.07cm + var(--pf-row-pad));
+  padding-bottom: calc(0.07cm + var(--pf-row-pad));
+}
+

@@ -1,0 +1,54 @@
+/* print: hide the app, print the sheet EXACTLY as it looks on screen (A4 width, same sizes, no clipping) */
+@page { size: A4; margin: 0; }
+
+@media print {
+  html, body { background: #fff !important; margin: 0 !important; padding: 0 !important; }
+
+  /* hide the app chrome */
+  .shell { display: block; }
+  .shell__sidebar, .shell__header, .shell__backdrop, .toast-region, .no-print, .page-header,
+  .tabs, .doc-layout__aside, .alert, .doc-toolbar { display: none !important; }
+  .shell__main { padding: 0; }
+  .shell__content { max-width: none; }
+  .doc-layout { display: block; }
+  .public-shell, .auth-page { background: #fff; padding: 0; min-height: 0; }
+  .public-brand, .public-footer, .sign-panel { display: none !important; }
+  .public-card, .card { border: 0; box-shadow: none; padding: 0; background: transparent; }
+  .card__body { padding: 0; }
+
+  .docpage, .dp-main, .dp-layout { display: block !important; margin: 0; padding: 0; }
+  .dp-main { width: 100% !important; max-width: none !important; }
+  .dp-head, .dp-toolbar, .dp-aside, .dp-signing, .dp-slots, .dp-actions,
+  .dp-layout__aside, .alert { display: none !important; }
+
+  /* the sheet: same width, padding, fonts, logo, header and rows as on screen.
+     NOTHING about size is overridden here (no --paper-size, --print-size, --pf-row-pad,
+     logo, header padding, max-height or overflow), so print = screen. */
+  .paper {
+    width: 210mm;
+    max-width: 210mm;
+    margin: 0 auto;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  /* optional: if the form ever runs onto a 2nd page, set --print-zoom: 0.96 (or 0.94) here. 1 = identical to screen */
+  .paper--layout {
+    --pf-row-pad: 0.3rem; /* slightly shorter item rows so the form fits ONE page */
+    --print-zoom: 1;
+    zoom: var(--print-zoom);
+    max-height: none;
+    overflow: visible;
+  }
+
+  .pf-table-wrap, .pf-grid-wrap { overflow: visible; }
+  .pf-grid { min-width: 0 !important; }
+
+  .pf-h, .pf-section__title { break-after: avoid; page-break-after: avoid; }
+  .paper tr, .pf-sign__cell, .pc-clause { break-inside: avoid; page-break-inside: avoid; }
+  .pf-table thead { display: table-header-group; }
+
+  /* keep all colours (blue headers, grey cells, green Finance column) */
+  .paper, .paper * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

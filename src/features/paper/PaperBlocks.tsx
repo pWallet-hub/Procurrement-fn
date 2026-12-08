@@ -112,7 +112,7 @@ function Block({ block: b, prev, ctx, documentId, bySlot }: { block: FlatBlock; 
   const variant = prev?.t === 'heading' ? gridVariant(prev.text) : undefined;
   return (
     <div className={cx('pf-grid-wrap', b.attach && prev?.t === 'grid' && 'pf-grid-wrap--attach')}>
-      <table className={cx('pf-grid', `pf-grid--${b.frame ?? 'solid'}`, b.dots && 'pf-grid--dots', b.small && 'pf-grid--small', b.cols.length > 4 && 'pf-grid--wide', variant && `pf-grid--${variant}`)}>
+      <table data-grid={b.name} className={cx('pf-grid', `pf-grid--${b.frame ?? 'solid'}`, b.dots && 'pf-grid--dots', b.small && 'pf-grid--small', b.cols.length > 4 && 'pf-grid--wide', variant && `pf-grid--${variant}`)}>
         <colgroup>
           {b.cols.map((c, i) => <col key={i} style={{ width: `${(c / total) * 100}%` }} />)}
         </colgroup>
@@ -127,6 +127,7 @@ function Block({ block: b, prev, ctx, documentId, bySlot }: { block: FlatBlock; 
                   return (
                     <Tag
                       key={c}
+                      data-cell={cell.name}
                       colSpan={cell.span}
                       rowSpan={cell.rspan}
                       scope={cell.head ? 'col' : undefined}

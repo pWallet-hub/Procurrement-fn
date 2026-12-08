@@ -1,0 +1,27 @@
+/* contract layout: plain legal document */
+.paper--contract { font-family: 'Times New Roman', Georgia, serif; font-size: 0.9rem; line-height: 1.45; }
+.paper--contract .paper__intro { font-size: 0.9rem; }
+.pc-title { text-align: center; font-family: Arial, Helvetica, sans-serif; font-size: 0.95rem; font-weight: 700; text-transform: uppercase; margin: 0.3cm 0 0.6cm; }
+.pc-heading { font-family: Arial, Helvetica, sans-serif; font-size: 0.9rem; font-weight: 700; border-bottom: 1px solid #8fb2d1; padding-bottom: 0.1cm; margin: 0.5cm 0 0.25cm; }
+.pc-parties { display: grid; grid-template-columns: 3.2cm 1fr; gap: 0.2cm 0.4cm; margin: 0; }
+.pc-parties dt { font-weight: 700; font-style: italic; font-family: Arial, Helvetica, sans-serif; }
+.pc-parties dd { margin: 0; text-align: justify; }
+.pc-scope { margin: 0; padding-left: 1.2cm; }
+.pc-scope li { padding: 0.05cm 0; }
+.pc-scope__cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(3cm, 1fr)); gap: 0.3cm; }
+.pc-scope__cols > span { border-bottom: 1px solid var(--paper-muted); min-height: 1.2em; }
+.pc-clauses { column-count: 2; column-gap: 0.8cm; margin-top: 0.5cm; text-align: justify; }
+.pc-clause { break-inside: avoid; margin-bottom: 0.4cm; }
+.pc-clause h4 { font-family: Arial, Helvetica, sans-serif; font-size: 0.85rem; margin: 0 0 0.1cm; }
+.pc-clause p { margin: 0; }
+.pc-clause__value { font-weight: 700; margin-top: 0.1cm !important; }
+.pc-sign { margin-top: 0.6cm; break-inside: avoid; }
+.pf-sign--plain { border: 0; gap: 1cm; }
+.pf-sign--plain .pf-sign__cell { border: 0; }
+.pf-sign--plain .pf-sign__head { background: none; border: 0; padding: 0 0 0.15cm; font-size: 0.9rem; }
+.pf-sign--plain .pf-sign__body { padding: 0; }
+.paper__footer--letterhead { border-top: 1px solid #8fb2d1; padding-top: 0.2cm; font-family: Arial, Helvetica, sans-serif; }
+.pc-heading--plain { border: 0; font-family: 'Times New Roman', Georgia, serif; }
+.pc-clauses--full { column-count: 1; margin-top: 0; }
+.pc-address { width: fit-content; max-width: 100%; margin: 0.9cm auto 0; padding: 0.15cm 0.3cm; border: 1px solid var(--paper-ink); font-family: Calibri, Arial, Helvetica, sans-serif; font-size: 0.8rem; line-height: 1.35; }
+
