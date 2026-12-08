@@ -1,9 +1,13 @@
-/* Schema-driven edit form styled as compact, grouped rows on a soft workspace. */
+/* Schema-driven edit form, styled to match the printed form:
+   white sheet, ruled sections, small labels above bordered fields.
+   Repeating rows (e.g. Travellers) become one bordered block per row,
+   so wide tables fit without sideways scrolling. */
 .form-renderer {
   --fr-line: var(--color-border);
-  --fr-line-strong: color-mix(in srgb, var(--color-border-strong) 55%, var(--color-border));
+  --fr-line-strong: color-mix(in srgb, var(--color-border-strong) 70%, var(--color-border));
+  --fr-ink: var(--color-text);
   --fr-muted: var(--color-text-muted);
-  --fr-placeholder: color-mix(in srgb, var(--color-text-muted) 75%, transparent);
+  --fr-placeholder: color-mix(in srgb, var(--color-text-muted) 70%, transparent);
   --fr-wash: var(--color-surface-alt);
   --fr-field-bg: var(--color-surface);
   --fr-accent: var(--chart-purple);
@@ -13,45 +17,44 @@
 
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 1rem;
   max-width: 62rem;
   margin-inline: auto;
-  color: var(--color-text);
+  color: var(--fr-ink);
 }
 
-/* Section panel */
+/* ---------- Section: a ruled block of the printed form ---------- */
 .form-renderer .form-section {
   min-width: 0;
   margin: 0;
-  padding: clamp(0.75rem, 1.6vw, 1rem);
-  border: 1px solid color-mix(in srgb, var(--fr-line) 75%, transparent);
-  border-radius: var(--radius);
-  background: color-mix(in srgb, var(--color-surface-alt) 88%, var(--color-surface));
+  padding: clamp(0.9rem, 1.8vw, 1.25rem);
+  border: 1px solid var(--fr-line-strong);
+  border-radius: 6px;
+  background: var(--color-surface);
   box-shadow: none;
-  transition: border-color 150ms ease, background-color 150ms ease;
+  transition: border-color 150ms ease;
 }
 
 .form-renderer .form-section:focus-within {
-  border-color: color-mix(in srgb, var(--fr-accent) 28%, var(--fr-line));
-  background: color-mix(in srgb, var(--color-surface-alt) 72%, var(--color-surface));
+  border-color: color-mix(in srgb, var(--fr-accent) 45%, var(--fr-line-strong));
 }
 
 .form-renderer .form-section + .form-section {
-  padding-top: clamp(0.75rem, 1.6vw, 1rem);
+  padding-top: clamp(0.9rem, 1.8vw, 1.25rem);
 }
 
 .form-renderer .form-section__title {
   float: left;
   width: 100%;
   box-sizing: border-box;
-  margin: 0 0 0.75rem;
-  padding: 0 0 0.45rem;
-  border-bottom: 1px solid color-mix(in srgb, var(--fr-line) 80%, transparent);
-  color: var(--color-text);
-  font-size: clamp(0.95rem, 0.9rem + 0.25vw, 1.05rem);
+  margin: 0 0 0.85rem;
+  padding: 0 0 0.5rem;
+  border-bottom: 2px solid var(--fr-ink);
+  color: var(--fr-ink);
+  font-size: clamp(0.98rem, 0.92rem + 0.25vw, 1.08rem);
   font-weight: 700;
   line-height: 1.3;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
 }
 
 .form-renderer .form-section__title + * {
@@ -59,8 +62,8 @@
 }
 
 .form-renderer .form-section__desc {
-  max-width: 68ch;
-  margin: 0 0 0.75rem;
+  max-width: 72ch;
+  margin: 0 0 0.9rem;
   color: var(--fr-muted);
   font-size: var(--text-sm);
   line-height: 1.6;
@@ -69,7 +72,7 @@
 .form-renderer .form-section__fields {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.7rem 0.9rem;
+  gap: 0.85rem 1rem;
 }
 
 .form-renderer .form-field {
@@ -80,14 +83,14 @@
   grid-column: 1 / -1;
 }
 
+/* ---------- Labels, help, errors ---------- */
 .form-renderer .field__label {
   display: block;
-  margin-bottom: 0.25rem;
-  color: var(--color-text-muted);
-  font-size: 0.7rem;
-  font-weight: 650;
-  line-height: 1.25;
-  letter-spacing: 0.01em;
+  margin-bottom: 0.3rem;
+  color: var(--fr-ink);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  line-height: 1.3;
 }
 
 .form-renderer .field__required {
@@ -113,7 +116,7 @@
   line-height: 1.45;
 }
 
-/* Text inputs, selects, textareas */
+/* ---------- Inputs, selects, textareas ---------- */
 .form-renderer :is(
   input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="color"]),
   select,
@@ -121,12 +124,12 @@
 ) {
   box-sizing: border-box;
   width: 100%;
-  min-height: 2.2rem;
-  padding: 0.42rem 0.65rem;
+  min-height: 2.35rem;
+  padding: 0.45rem 0.65rem;
   border: 1px solid var(--fr-line-strong);
-  border-radius: 4px;
+  border-radius: 3px;
   background-color: var(--fr-field-bg);
-  color: var(--color-text);
+  color: var(--fr-ink);
   font: inherit;
   font-size: var(--text-sm);
   line-height: 1.4;
@@ -141,7 +144,6 @@
 
 .form-renderer :is(input, select, textarea):hover:not(:disabled, [readonly]) {
   border-color: color-mix(in srgb, var(--fr-accent) 55%, var(--fr-line-strong));
-  background-color: var(--color-surface);
 }
 
 .form-renderer :is(input, select, textarea, button):focus-visible {
@@ -150,9 +152,13 @@
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--fr-accent) 18%, transparent);
 }
 
+/* height follows the text (set by useAutoGrow); scrolls only after max-height */
 .form-renderer textarea {
-  min-height: 6.5rem;
-  resize: vertical;
+  min-height: 3.5rem;
+  max-height: 30rem;
+  resize: none;
+  overflow-y: auto;
+  transition: none;
 }
 
 .form-renderer textarea.textarea--purpose {
@@ -167,7 +173,7 @@
 
 .form-renderer input[type="date"],
 .form-renderer input[type="time"] {
-  min-height: 2.2rem;
+  min-height: 2.35rem;
 }
 
 .form-renderer .date-input {
@@ -176,32 +182,33 @@
 }
 
 .form-renderer .date-input .btn {
-  min-height: 2.2rem;
+  min-height: 2.35rem;
   padding-inline: 0.6rem;
-  border-radius: 4px;
+  border-radius: 3px;
   font-size: var(--text-xs);
 }
 
 /* Custom chevron for single selects */
 .form-renderer select:not([multiple]) {
   appearance: none;
-  padding-right: 2.5rem;
+  padding-right: 2.25rem;
+  text-overflow: ellipsis;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6.5l4 4 4-4' fill='none' stroke='%238a90a8' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
-  background-position: right 0.85rem center;
+  background-position: right 0.7rem center;
   background-size: 1rem;
 }
 
 /* Green tick once a required text field has been edited and is valid */
 .form-renderer input:is([type="text"], [type="email"], [type="tel"], [type="number"], :not([type]))[required]:user-valid:not([readonly], :disabled) {
-  padding-right: 2.5rem;
+  padding-right: 2.25rem;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3L13 4.5' fill='none' stroke='%232fbf86' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
-  background-position: right 0.85rem center;
+  background-position: right 0.7rem center;
   background-size: 1rem;
 }
 
-/* Checkbox and radio rows */
+/* ---------- Checkbox and radio rows ---------- */
 .form-renderer :is(input[type="checkbox"], input[type="radio"]) {
   width: 1.1rem;
   height: 1.1rem;
@@ -216,9 +223,9 @@
   align-items: center;
   gap: 0.15rem 0.25rem;
   padding: 0.3rem;
-  border: 1px solid color-mix(in srgb, var(--fr-line) 75%, transparent);
-  border-radius: 4px;
-  background: color-mix(in srgb, var(--color-surface) 58%, var(--color-surface-alt));
+  border: 1px solid var(--fr-line);
+  border-radius: 3px;
+  background: var(--color-surface);
 }
 
 .form-renderer .field:has(> .choice) > legend {
@@ -234,7 +241,7 @@
   padding: 0.25rem 0.45rem;
   border: 1px solid transparent;
   border-radius: var(--radius);
-  color: var(--color-text);
+  color: var(--fr-ink);
   transition: border-color 140ms ease, background-color 140ms ease;
 }
 
@@ -244,7 +251,7 @@
 }
 
 .form-renderer .field > .choice:has(input:checked) {
-  border-color: color-mix(in srgb, var(--fr-accent) 24%, var(--fr-line));
+  border-color: color-mix(in srgb, var(--fr-accent) 30%, var(--fr-line));
   background: color-mix(in srgb, var(--fr-accent) 7%, var(--color-surface));
 }
 
@@ -253,7 +260,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  color: var(--color-text);
+  color: var(--fr-ink);
   font-size: var(--text-xs);
   cursor: pointer;
 }
@@ -264,9 +271,9 @@
 
 .form-renderer .field-readonly-value {
   border: 1px solid var(--fr-line);
-  border-radius: var(--fr-radius);
-  color: var(--color-text);
-  font-size: var(--text-base);
+  border-radius: 3px;
+  color: var(--fr-ink);
+  font-size: var(--text-sm);
 }
 
 .form-renderer :is(input, select, textarea):is(:disabled, [readonly]) {
@@ -281,25 +288,17 @@
   box-shadow: inset 3px 0 0 var(--fr-danger);
 }
 
-/* Tables (repeating rows) */
+/* ---------- Plain tables (non-repeating) ---------- */
 .form-renderer table {
   width: 100%;
   border-collapse: collapse;
 }
 
 .form-renderer :is(th, td) {
-  padding: 0.7rem 0.75rem;
+  padding: 0.6rem 0.65rem;
   border-bottom: 1px solid var(--fr-line);
   text-align: left;
   vertical-align: top;
-}
-
-.form-renderer tbody tr:nth-child(even) {
-  background: color-mix(in srgb, var(--color-surface-alt) 55%, transparent);
-}
-
-.form-renderer tbody tr:hover {
-  background: color-mix(in srgb, var(--fr-accent) 5%, var(--color-surface));
 }
 
 .form-renderer th {
@@ -310,10 +309,118 @@
 }
 
 .form-renderer td :is(input:not([type="checkbox"], [type="radio"]), select, textarea) {
-  padding: 0.55rem 0.65rem;
+  padding: 0.5rem 0.65rem;
 }
 
-/* Errors and checklist */
+/* ---------- Repeating rows (Travellers etc.) ----------
+   One bordered block per row, fields in a responsive grid, labels above each field.
+   This replaces the sideways-scrolling table at every screen width. */
+.form-renderer .table-field {
+  overflow: visible;
+  gap: 0.75rem;
+}
+
+.form-renderer .table-field .table-wrap {
+  overflow: visible;
+  border: 0;
+  background: transparent;
+}
+
+.form-renderer .table-field__table {
+  min-width: 0;
+  width: 100%;
+}
+
+.form-renderer .table-field__table thead {
+  display: none;
+}
+
+.form-renderer .table-field__table,
+.form-renderer .table-field__table tbody {
+  display: block;
+  width: 100%;
+}
+
+.form-renderer .table-field__table tbody {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.form-renderer .table-field__table tbody tr,
+.form-renderer .table-field__table tbody tr:nth-child(even),
+.form-renderer .table-field__table tbody tr:hover {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr));
+  gap: 0.7rem 0.9rem;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 2.4rem 0.9rem 0.9rem;
+  border: 1px solid var(--fr-line-strong);
+  border-radius: 4px;
+  background: var(--color-surface-alt);
+}
+
+.form-renderer .table-field__table td {
+  display: block;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* Label above each cell, taken from the column heading */
+.form-renderer .table-field__table td[data-label]::before {
+  content: attr(data-label);
+  display: block;
+  margin-bottom: 0.3rem;
+  color: var(--fr-ink);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* The row number becomes the block heading, top left */
+.form-renderer .table-field__table td:first-child {
+  position: absolute;
+  top: 0.55rem;
+  left: 0.9rem;
+  color: var(--fr-ink);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.form-renderer .table-field__table td:first-child[data-label]::before {
+  content: 'Row';
+  display: inline;
+  margin: 0 0.3rem 0 0;
+  font-size: inherit;
+  font-weight: 700;
+}
+
+/* Remove button: top right of the block (last cell has no data-label) */
+.form-renderer .table-field__table td:last-child:not([data-label]) {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.6rem;
+}
+
+/* Inputs fill their grid cell: drop the old fixed minimum widths */
+.form-renderer .table-field__table td input:not([type="checkbox"], [type="radio"]),
+.form-renderer .table-field__table td select,
+.form-renderer .table-field__table td textarea {
+  min-width: 0;
+  width: 100%;
+  background-color: var(--color-surface);
+}
+
+/* Long free-text columns span the full row */
+.form-renderer .table-field__table td:has(textarea) {
+  grid-column: 1 / -1;
+}
+
+/* ---------- Errors and checklist ---------- */
 .form-renderer .form-notice--error {
   scroll-margin-top: 1rem;
   padding: 0.9rem 1.1rem;
@@ -367,7 +474,7 @@
   border-left: 4px solid var(--fr-warn);
   border-radius: var(--fr-radius);
   background: color-mix(in srgb, var(--chart-amber-soft) 72%, var(--color-surface));
-  color: var(--color-text);
+  color: var(--fr-ink);
   box-shadow: 0 2px 7px rgba(27, 38, 70, 0.04);
 }
 
@@ -431,6 +538,7 @@
   line-height: 1.6;
 }
 
+/* ---------- Small screens ---------- */
 @media (max-width: 40rem) {
   .form-renderer {
     gap: 1rem;
@@ -447,6 +555,12 @@
   .form-renderer .field > .choice {
     width: fit-content;
   }
+
+  .form-renderer .table-field__table tbody tr,
+  .form-renderer .table-field__table tbody tr:nth-child(even),
+  .form-renderer .table-field__table tbody tr:hover {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -458,6 +572,7 @@
   }
 }
 
+/* ---------- Print ---------- */
 @media print {
   .form-renderer {
     --fr-field-bg: transparent;
@@ -468,8 +583,10 @@
     display: none;
   }
 
-  .form-renderer .form-section {
+  .form-renderer .form-section,
+  .form-renderer .table-field__table tbody tr {
     break-inside: avoid;
-    border-color: #ccc;
+    border-color: #999;
+    background: transparent;
   }
 }

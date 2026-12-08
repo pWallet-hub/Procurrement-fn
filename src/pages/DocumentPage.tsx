@@ -25,7 +25,7 @@ import { StatusBadge } from '../ui/StatusBadge';
 import { TabPanel, Tabs } from '../ui/Tabs';
 import { useToast } from '../ui/Toast';
 import { describeError } from '../features/forms/problems';
-import type { Template } from '../api/types';
+import type { FieldDef, Template } from '../api/types';
 import '../styles/DocumentPage.css';
 
 export function DocumentPage() {
@@ -116,6 +116,7 @@ function DocumentView({ doc, template }: { doc: Doc; template: Template }) {
     ...(fillAt ? previewSlotComputed(fillFields, { ...editor.data, ...signData }) : {}),
     ...(draftFills.length ? previewSlotComputed(draftFills, editor.data) : {}), // live total while the administrator types
   };
+  const viewTemplate = travellerDisplayTemplate(template, formData);
   // GR-06 distance control note: help text of travel_category before pi_final_authorization
   const travel = mySlot?.slot_key === 'pi_final_authorization'
     ? template.schema.sections.flatMap((s) => s.fields).find((f) => f.key === 'travel_category')
@@ -177,11 +178,11 @@ function DocumentView({ doc, template }: { doc: Doc; template: Template }) {
         <div className={`dp-layout${mySlot ? ' dp-layout--signing' : ''}`}>
           <div className="dp-main">
             {tab === 'form' ? (
-              <PaperForm template={template} doc={doc} data={formData} />
+              <PaperForm template={viewTemplate} doc={doc} data={formData} />
             ) : (
               <div className="dp-sheet">
                 <FormRenderer
-                  template={template}
+                  template={viewTemplate}
                   data={formData}
                   onChange={onFormChange}
                   errors={{ ...editor.errors, ...signErrors }}
@@ -267,4 +268,33 @@ function AuditTab({ documentId }: { documentId: string }) {
 
 function pickKeys(obj: Record<string, unknown>, keys: string[]): Record<string, unknown> {
   return Object.fromEntries(keys.filter((k) => k in obj).map((k) => [k, obj[k]]));
+}
+
+const TC10_COST_FIELDS = new Set(['allowance_per_day', 'accommodation_per_day', 'transport_cost', 'total_amount']);
+
+function travellerDisplayTemplate(template: Template, data: Record<string, unknown>): Template {
+  if (template.code !== 'TC-10') return template;
+
+  const external = data.traveller_type === 'external';
+  const displayField = (field: FieldDef): FieldDef => ({
+    ...field,
+    ...(field.options
+      ? { options: field.options.map((option) => ({ ...option, label: option.label.replace(/AfS staff/gi, 'AfS-Rwanda') })) }
+      : {}),
+    ...(field.columns ? { columns: field.columns.map(displayField) } : {}),
+    ...(external && TC10_COST_FIELDS.has(field.key)
+      ? { visible_if: { field: 'traveller_type', equals: 'internal_afs_staff' } }
+      : {}),
+  });
+
+  return {
+    ...template,
+    schema: {
+      ...template.schema,
+      sections: template.schema.sections.map((section) => ({
+        ...section,
+        fields: section.fields.map(displayField),
+      })),
+    },
+  };
 }

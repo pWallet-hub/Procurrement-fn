@@ -5,6 +5,8 @@ export type Errors = Record<string, string>;
 /** Props every field component receives. See fields/ and registry.ts. */
 export interface FieldProps {
   field: FieldDef;
+  /** object holding this field's value: document.data or a table row */
+  container: Record<string, unknown>;
   /** error path, e.g. `items[0].qty`; also the basis for the DOM id */
   path: string;
   id: string;

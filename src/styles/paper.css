@@ -462,8 +462,8 @@
   .dp-layout__aside, .alert { display: none !important; }
 
   /* the sheet: same width, padding, fonts, logo, header and rows as on screen.
-     NOTHING about size is overridden here (no --paper-size, --print-size, --pf-row-pad,
-     logo, header padding, max-height or overflow), so print = screen. */
+     NOTHING about size is overridden here (no --paper-size, --print-size, logo, header padding),
+     so print = screen. */
   .paper {
     width: 210mm;
     max-width: 210mm;
@@ -471,13 +471,13 @@
     border: 0;
     border-radius: 0;
     box-shadow: none;
+    /* --print-zoom is set by usePrintFit just before printing: 1 normally, below 1 when long typed
+       text makes the sheet taller than one A4 page, so the form still prints on ONE page */
+    zoom: var(--print-zoom, 1);
   }
 
-  /* optional: if the form ever runs onto a 2nd page, set --print-zoom: 0.96 (or 0.94) here. 1 = identical to screen */
   .paper--layout {
     --pf-row-pad: 0.3rem; /* slightly shorter item rows so the form fits ONE page */
-    --print-zoom: 1;
-    zoom: var(--print-zoom);
     max-height: none;
     overflow: visible;
   }

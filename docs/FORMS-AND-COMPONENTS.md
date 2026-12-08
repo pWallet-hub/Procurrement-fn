@@ -334,6 +334,8 @@ Each form below lists where it is opened, its field components, its paper view a
 |  | Arrival date | TextField |
 |  | Departure date | TextField |
 
+In TC-10, a Rwanda national ID accepts digits only and must contain exactly 16 digits in the edit form; passport IDs are unchanged. For an external traveller, the frontend hides the allowance, accommodation, transport-cost, and total fields in both the edit and form views. These are frontend-only behaviors: the backend still applies its existing validation and cost calculation rules.
+
 ## Other forms in the app (hand-written pages)
 
 These are ordinary React pages, not templates, so you can change their fields and layout directly in the file.
