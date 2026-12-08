@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { useAuth } from '../auth/AuthContext';
-import { CASE_CREATOR_ROLES, hasRole } from '../auth/permissions';
-import { Icon } from '../ui/Icon';
-import { Input } from '../ui/Input';
-import { PageHeader } from '../ui/PageHeader';
+import { useAuth } from '@/auth/AuthContext';
+import { CASE_CREATOR_ROLES, hasRole } from '@/auth/permissions';
+import { Icon } from '@/components/ui/Icon';
+import { Input } from '@/components/ui/Input';
+import { PageHeader } from '@/components/ui/PageHeader';
 
 /** The procurement stages in order, with the form used in each (see Procurrement-bn src/workflow/stages.ts). */
 const STEPS: Array<{ stage: string; form?: string; text: string }> = [

@@ -1,4 +1,4 @@
-import { errorMessage } from '../api/client';
+import { errorMessage } from '@/api/client';
 import { Alert } from './Alert';
 
 /** Standard query-error display. */

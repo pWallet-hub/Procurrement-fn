@@ -1,12 +1,12 @@
 import { useQuery } from '@tanstack/react-query';
-import { reportsApi, type ReportName } from '../api/reports';
-import { Card } from '../ui/Card';
-import { EmptyState } from '../ui/EmptyState';
-import { ErrorState } from '../ui/ErrorState';
-import { PageHeader } from '../ui/PageHeader';
-import { PageSpinner } from '../ui/Spinner';
-import { humanize } from '../ui/StatusBadge';
-import { Table } from '../ui/Table';
+import { reportsApi, type ReportName } from '@/api/reports';
+import { Card } from '@/components/ui/Card';
+import { EmptyState } from '@/components/ui/EmptyState';
+import { ErrorState } from '@/components/ui/ErrorState';
+import { PageHeader } from '@/components/ui/PageHeader';
+import { PageSpinner } from '@/components/ui/Spinner';
+import { humanize } from '@/components/ui/StatusBadge';
+import { Table } from '@/components/ui/Table';
 
 const REPORTS: Array<{ name: ReportName; title: string; about: string }> = [
   { name: 'open-cases', title: 'Open cases', about: 'Cases that are still in progress and the stage each one has reached.' },

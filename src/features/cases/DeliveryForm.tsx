@@ -1,15 +1,15 @@
 import { useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { attachmentsApi } from '../../api/attachments';
-import { ApiError, errorMessage } from '../../api/client';
-import { withHint } from '../forms/problems';
-import { todayIso } from '../../lib/format';
-import { casesApi } from '../../api/cases';
-import { Alert } from '../../ui/Alert';
-import { Button } from '../../ui/Button';
-import { Field, fieldAria } from '../../ui/Field';
-import { Input } from '../../ui/Input';
-import { useToast } from '../../ui/Toast';
+import { attachmentsApi } from '@/api/attachments';
+import { ApiError, errorMessage } from '@/api/client';
+import { withHint } from '@/features/forms/problems';
+import { todayIso } from '@/lib/format';
+import { casesApi } from '@/api/cases';
+import { Alert } from '@/components/ui/Alert';
+import { Button } from '@/components/ui/Button';
+import { Field, fieldAria } from '@/components/ui/Field';
+import { Input } from '@/components/ui/Input';
+import { useToast } from '@/components/ui/Toast';
 
 /** Accountant records delivery + invoice (POST /cases/{id}/delivery) -> case moves to payment. */
 export function DeliveryForm({ caseId }: { caseId: string }) {

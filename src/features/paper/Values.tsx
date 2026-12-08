@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-import type { FieldDef } from '../../api/types';
-import { cx } from '../../ui/cx';
+import type { FieldDef } from '@/api/types';
+import { cx } from '@/components/ui/cx';
 import { isEmpty, isMoney, looksLikeId, optionLabel, paperDate, paperMoney, paperNumber } from './format';
 import type { RefLabels } from './useRefLabels';
 

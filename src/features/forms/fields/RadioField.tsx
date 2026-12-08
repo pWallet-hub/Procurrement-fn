@@ -1,6 +1,6 @@
-import { Field } from '../../../ui/Field';
-import { Input } from '../../../ui/Input';
-import type { FieldProps } from '../types';
+import { Field } from '@/components/ui/Field';
+import { Input } from '@/components/ui/Input';
+import type { FieldProps } from '@/features/forms/types';
 
 /** Radio group. With allow_other, an "Other" choice reveals a text input stored in `${key}_other`. */
 export function RadioField({ field, id, value, onChange, otherValue, onOtherChange, error, readOnly, required, inline }: FieldProps) {

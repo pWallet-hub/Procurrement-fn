@@ -1,5 +1,5 @@
 // Types mirroring docs/API-CONTRACT.md. Keep in sync with the contract.
-import type { PaperBlock } from '../features/paper/layoutCore';
+import type { PaperBlock } from '@/features/paper/layoutCore';
 
 export const ROLES = [
   'requesting_staff',
@@ -74,6 +74,7 @@ export interface TravellerOption {
   id_type: string | null;
   id_number: string | null;
   account_number: string | null;
+  bank_name: string | null;
   function: string | null;
   /** where the signed clearance is e-mailed (staff: their account e-mail) */
   email: string | null;
@@ -87,6 +88,7 @@ export interface TravellerProfile {
   id_type: string | null;
   id_number: string | null;
   account_number: string | null;
+  bank_name: string | null;
   function: string | null;
   email: string | null;
   active: boolean;

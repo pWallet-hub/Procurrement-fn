@@ -1,5 +1,5 @@
-import { Field } from '../../../ui/Field';
-import type { FieldProps } from '../types';
+import { Field } from '@/components/ui/Field';
+import type { FieldProps } from '@/features/forms/types';
 
 /** Read only value copied from the case (e.g. request number). */
 export function CaseRefField({ field, id, value, error, inline }: FieldProps) {

@@ -1,13 +1,13 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { errorMessage } from '../../api/client';
-import { systemApi, type CheckStatus, type HealthCheck } from '../../api/system';
-import { formatDateTime } from '../../lib/format';
-import { Alert } from '../../ui/Alert';
-import { Button } from '../../ui/Button';
-import { ErrorState } from '../../ui/ErrorState';
-import { Icon, type IconName } from '../../ui/Icon';
-import { PageSpinner } from '../../ui/Spinner';
-import { cx } from '../../ui/cx';
+import { errorMessage } from '@/api/client';
+import { systemApi, type CheckStatus, type HealthCheck } from '@/api/system';
+import { formatDateTime } from '@/lib/format';
+import { Alert } from '@/components/ui/Alert';
+import { Button } from '@/components/ui/Button';
+import { ErrorState } from '@/components/ui/ErrorState';
+import { Icon, type IconName } from '@/components/ui/Icon';
+import { PageSpinner } from '@/components/ui/Spinner';
+import { cx } from '@/components/ui/cx';
 
 const STATUS: Record<CheckStatus, { word: string; icon: IconName }> = {
   ok: { word: 'Working', icon: 'check' },

@@ -1,16 +1,16 @@
 import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { notificationsApi } from '../api/notifications';
-import type { Notification } from '../api/types';
-import { formatDateTime } from '../lib/format';
-import { EmptyState } from '../ui/EmptyState';
-import { ErrorState } from '../ui/ErrorState';
-import { PageHeader } from '../ui/PageHeader';
-import { PageSpinner } from '../ui/Spinner';
-import { humanize } from '../ui/StatusBadge';
-import { cx } from '../ui/cx';
-import '../styles/notifications.css';
+import { notificationsApi } from '@/api/notifications';
+import type { Notification } from '@/api/types';
+import { formatDateTime } from '@/lib/format';
+import { EmptyState } from '@/components/ui/EmptyState';
+import { ErrorState } from '@/components/ui/ErrorState';
+import { PageHeader } from '@/components/ui/PageHeader';
+import { PageSpinner } from '@/components/ui/Spinner';
+import { humanize } from '@/components/ui/StatusBadge';
+import { cx } from '@/components/ui/cx';
+import './Notifications.css';
 
 // Payload: {subject, title, message, document_id|null, path|null, vars, in_app}
 type Tone = 'info' | 'danger' | 'warning' | 'success' | 'neutral';

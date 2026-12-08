@@ -6,6 +6,8 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, '.', '');
   return {
     plugins: [react()],
+    // `@/x` is `src/x` (same as "paths" in tsconfig.json): import { Button } from '@/components/ui/Button'
+    resolve: { alias: [{ find: /^@\//, replacement: '/src/' }] },
     server: {
       port: 5173,
       proxy: {

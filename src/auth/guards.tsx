@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
-import type { Role } from '../api/types';
-import { PageSpinner } from '../ui/Spinner';
-import { EmptyState } from '../ui/EmptyState';
+import type { Role } from '@/api/types';
+import { PageSpinner } from '@/components/ui/Spinner';
+import { EmptyState } from '@/components/ui/EmptyState';
 import { useAuth } from './AuthContext';
 import { hasRole } from './permissions';
 

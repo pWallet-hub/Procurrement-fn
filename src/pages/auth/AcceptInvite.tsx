@@ -1,13 +1,13 @@
 import { useState, type FormEvent } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { useAuth } from '../auth/AuthContext';
-import { ApiError, errorMessage } from '../api/client';
-import { Alert } from '../ui/Alert';
-import { Button } from '../ui/Button';
-import { Card } from '../ui/Card';
-import { PublicLayout } from '../layout/PublicLayout';
-import { Field, fieldAria } from '../ui/Field';
-import { PasswordInput } from '../ui/PasswordInput';
+import { useAuth } from '@/auth/AuthContext';
+import { ApiError, errorMessage } from '@/api/client';
+import { Alert } from '@/components/ui/Alert';
+import { Button } from '@/components/ui/Button';
+import { Card } from '@/components/ui/Card';
+import { PublicLayout } from '@/components/layout/PublicLayout';
+import { Field, fieldAria } from '@/components/ui/Field';
+import { PasswordInput } from '@/components/ui/PasswordInput';
 
 /** /accept-invite?token=... : user sets a password and is signed in. */
 export function AcceptInvite() {

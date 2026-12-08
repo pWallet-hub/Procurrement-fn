@@ -1,16 +1,16 @@
 import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { lookupsApi } from '../../../api/lookups';
-import { ApiError, errorMessage } from '../../../api/client';
-import type { Currency, FundingSource } from '../../../api/types';
-import { can, useAuth } from '../../../auth';
-import { formatNumber } from '../../../lib/format';
-import { Alert } from '../../../ui/Alert';
-import { Button } from '../../../ui/Button';
-import { Field, fieldAria } from '../../../ui/Field';
-import { Input, Select } from '../../../ui/Input';
-import { Modal } from '../../../ui/Modal';
-import type { FieldProps } from '../types';
+import { lookupsApi } from '@/api/lookups';
+import { ApiError, errorMessage } from '@/api/client';
+import type { Currency, FundingSource } from '@/api/types';
+import { can, useAuth } from '@/auth';
+import { formatNumber } from '@/lib/format';
+import { Alert } from '@/components/ui/Alert';
+import { Button } from '@/components/ui/Button';
+import { Field, fieldAria } from '@/components/ui/Field';
+import { Input, Select } from '@/components/ui/Input';
+import { Modal } from '@/components/ui/Modal';
+import type { FieldProps } from '@/features/forms/types';
 import { RefSelect } from './RefSelect';
 
 export function BudgetLineRefField(props: FieldProps) {

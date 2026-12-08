@@ -1,5 +1,5 @@
-import type { TimelineStage } from '../../api/types';
-import { cx } from '../../ui/cx';
+import type { TimelineStage } from '@/api/types';
+import { cx } from '@/components/ui/cx';
 
 const STATE_TEXT: Record<string, string> = { done: 'Done', current: 'In progress', upcoming: '', skipped: 'Not needed' };
 

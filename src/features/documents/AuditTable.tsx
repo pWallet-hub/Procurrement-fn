@@ -1,7 +1,7 @@
-import type { AuditEvent } from '../../api/types';
-import { formatDateTime } from '../../lib/format';
-import { humanize } from '../../ui/StatusBadge';
-import { DataTable } from '../../ui/Table';
+import type { AuditEvent } from '@/api/types';
+import { formatDateTime } from '@/lib/format';
+import { humanize } from '@/components/ui/StatusBadge';
+import { DataTable } from '@/components/ui/Table';
 
 function detailText(d: unknown): string {
   if (d == null) return '';

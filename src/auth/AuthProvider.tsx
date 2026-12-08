@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { authApi } from '../api/auth';
-import { setAuthLostHandler, tokenStore } from '../api/client';
-import type { Session, User } from '../api/types';
+import { authApi } from '@/api/auth';
+import { setAuthLostHandler, tokenStore } from '@/api/client';
+import type { Session, User } from '@/api/types';
 import { AuthContext, type AuthContextValue } from './AuthContext';
 
 export function AuthProvider({ children }: { children: ReactNode }) {

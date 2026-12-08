@@ -1,4 +1,4 @@
-import type { FieldDef } from '../../api/types';
+import type { FieldDef } from '@/api/types';
 
 export type Errors = Record<string, string>;
 

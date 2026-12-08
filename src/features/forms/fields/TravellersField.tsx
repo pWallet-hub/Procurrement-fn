@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { lookupsApi } from '../../../api/lookups';
-import type { TravellerOption } from '../../../api/types';
-import { Button } from '../../../ui/Button';
-import { Field, fieldAria } from '../../../ui/Field';
-import { Select } from '../../../ui/Input';
-import { FieldRenderer } from '../FieldRenderer';
-import type { FieldProps } from '../types';
+import { lookupsApi } from '@/api/lookups';
+import type { TravellerOption } from '@/api/types';
+import { Button } from '@/components/ui/Button';
+import { Field, fieldAria } from '@/components/ui/Field';
+import { Select } from '@/components/ui/Input';
+import { FieldRenderer } from '@/features/forms/FieldRenderer';
+import type { FieldProps } from '@/features/forms/types';
 
 type Row = Record<string, unknown>;
 
@@ -17,7 +17,7 @@ const ID_LABEL: Record<string, string> = { rwanda_national_id: 'ID', passport: '
 function rowFrom(o: TravellerOption): Row {
   const row: Row = { traveller_type: o.traveller_type, id_type: o.id_type ?? 'rwanda_national_id' };
   if (o.traveller_type === 'external') row.name = o.name; else row.staff = o.staff;
-  for (const k of ['id_number', 'account_number', 'function'] as const) if (o[k]) row[k] = o[k];
+  for (const k of ['id_number', 'account_number', 'bank_name', 'function'] as const) if (o[k]) row[k] = o[k];
   if (o.traveller_type === 'external' && o.email) row.email = o.email;
   return row;
 }
@@ -29,7 +29,7 @@ const optionLabel = (o: TravellerOption) =>
     : `${o.name}${o.function ? ` (${o.function})` : ''}${o.id_number ? '' : ' — no saved details yet'}`;
 
 /**
- * TC-10 travellers. Pick a staff member or a saved external traveller and their ID, account number and function are
+ * TC-10 travellers. Pick a staff member or a saved external traveller and their ID, account number, bank and function are
  * filled in from their last clearance; or add someone new. Each traveller gets their own clearance at submit.
  * Rows are the template's table rows, so validation messages point at the same paths (`travellers[1].id_number`).
  */

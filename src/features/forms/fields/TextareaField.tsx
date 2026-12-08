@@ -1,7 +1,7 @@
-import { Field, fieldAria } from '../../../ui/Field';
-import { Textarea } from '../../../ui/Input';
-import type { FieldProps } from '../types';
-import { acceptWithinWordLimit, countWords, getFieldWordLimit, isPurposeJustification } from '../wordLimit';
+import { Field, fieldAria } from '@/components/ui/Field';
+import { Textarea } from '@/components/ui/Input';
+import type { FieldProps } from '@/features/forms/types';
+import { acceptWithinWordLimit, countWords, getFieldWordLimit, isPurposeJustification } from '@/features/forms/wordLimit';
 
 export function TextareaField({ field, id, value, onChange, error, readOnly, required, inline }: FieldProps) {
   const currentValue = typeof value === 'string' ? value : '';

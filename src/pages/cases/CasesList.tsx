@@ -1,19 +1,19 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useInfiniteQuery } from '@tanstack/react-query';
-import { casesApi } from '../api/cases';
-import { useAuth } from '../auth/AuthContext';
-import { CASE_CREATOR_ROLES, hasRole } from '../auth/permissions';
-import { formatDate } from '../lib/format';
-import { Button } from '../ui/Button';
-import { EmptyState } from '../ui/EmptyState';
-import { ErrorState } from '../ui/ErrorState';
-import { Icon } from '../ui/Icon';
-import { Input, Select } from '../ui/Input';
-import { PageHeader } from '../ui/PageHeader';
-import { PageSpinner } from '../ui/Spinner';
-import { StatusBadge, humanize } from '../ui/StatusBadge';
-import { DataTable } from '../ui/Table';
+import { casesApi } from '@/api/cases';
+import { useAuth } from '@/auth/AuthContext';
+import { CASE_CREATOR_ROLES, hasRole } from '@/auth/permissions';
+import { formatDate } from '@/lib/format';
+import { Button } from '@/components/ui/Button';
+import { EmptyState } from '@/components/ui/EmptyState';
+import { ErrorState } from '@/components/ui/ErrorState';
+import { Icon } from '@/components/ui/Icon';
+import { Input, Select } from '@/components/ui/Input';
+import { PageHeader } from '@/components/ui/PageHeader';
+import { PageSpinner } from '@/components/ui/Spinner';
+import { StatusBadge, humanize } from '@/components/ui/StatusBadge';
+import { DataTable } from '@/components/ui/Table';
 
 const STAGES = ['requisition', 'quotation', 'market_check', 'evaluation', 'purchase_order', 'delivery', 'payment', 'closed', 'cancelled'];
 const STATUSES = [

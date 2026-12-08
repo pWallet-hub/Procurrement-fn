@@ -1,16 +1,16 @@
 import { useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { signingApi } from '../api/signing';
-import { ApiError } from '../api/client';
-import { PublicLayout } from '../layout/PublicLayout';
-import { PaperForm } from '../features/paper';
-import { SigningPanel } from '../features/signing/SigningPanel';
-import { Alert } from '../ui/Alert';
-import { Button } from '../ui/Button';
-import { ErrorState } from '../ui/ErrorState';
-import { Icon } from '../ui/Icon';
-import { PageSpinner } from '../ui/Spinner';
+import { signingApi } from '@/api/signing';
+import { ApiError } from '@/api/client';
+import { PublicLayout } from '@/components/layout/PublicLayout';
+import { PaperForm } from '@/features/paper';
+import { SigningPanel } from '@/features/signing/SigningPanel';
+import { Alert } from '@/components/ui/Alert';
+import { Button } from '@/components/ui/Button';
+import { ErrorState } from '@/components/ui/ErrorState';
+import { Icon } from '@/components/ui/Icon';
+import { PageSpinner } from '@/components/ui/Spinner';
 
 /** /sign/:token - supplier signs the contract without an account. */
 export function ExternalSign() {

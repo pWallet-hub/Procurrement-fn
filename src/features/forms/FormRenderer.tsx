@@ -1,5 +1,5 @@
 import { useId, useMemo, useState, type ReactNode } from 'react';
-import type { Template } from '../../api/types';
+import type { Template } from '@/api/types';
 import { FieldRenderer } from './FieldRenderer';
 import { FormContext } from './FormContext';
 import { evalCondition } from './conditions';
@@ -7,7 +7,7 @@ import { describePath } from './paths';
 import { fillPlaceholders } from './placeholders';
 import type { Errors } from './types';
 import { problemSentence } from './problems';
-import '../../styles/Formrenderer.css';
+import './FormRenderer.css';
 
 interface Props {
   template: Template;

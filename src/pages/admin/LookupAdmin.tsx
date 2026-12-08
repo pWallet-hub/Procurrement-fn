@@ -1,18 +1,18 @@
 import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { adminApi } from '../../api/admin';
-import type { BudgetLine, TravellerProfile } from '../../api/types';
-import { formatNumber } from '../../lib/format';
-import { ApiError, errorMessage } from '../../api/client';
-import { Alert } from '../../ui/Alert';
-import { Button } from '../../ui/Button';
-import { ErrorState } from '../../ui/ErrorState';
-import { Field, fieldAria } from '../../ui/Field';
-import { Input, Select } from '../../ui/Input';
-import { Modal } from '../../ui/Modal';
-import { PageSpinner } from '../../ui/Spinner';
-import { DataTable } from '../../ui/Table';
-import { useToast } from '../../ui/Toast';
+import { adminApi } from '@/api/admin';
+import type { BudgetLine, TravellerProfile } from '@/api/types';
+import { formatNumber } from '@/lib/format';
+import { ApiError, errorMessage } from '@/api/client';
+import { Alert } from '@/components/ui/Alert';
+import { Button } from '@/components/ui/Button';
+import { ErrorState } from '@/components/ui/ErrorState';
+import { Field, fieldAria } from '@/components/ui/Field';
+import { Input, Select } from '@/components/ui/Input';
+import { Modal } from '@/components/ui/Modal';
+import { PageSpinner } from '@/components/ui/Spinner';
+import { DataTable } from '@/components/ui/Table';
+import { useToast } from '@/components/ui/Toast';
 
 interface FieldSpec {
   key: string;
@@ -196,7 +196,8 @@ export const TravellersAdmin = () => (
       { key: 'id_type', label: 'ID type', type: 'select', options: [{ value: 'rwanda_national_id', label: 'Rwanda national ID' }, { value: 'passport', label: 'Passport' }] },
       { key: 'id_number', label: 'ID number' },
       { key: 'account_number', label: 'Account number' },
-      { key: 'function', label: 'Function' },
+      { key: 'bank_name', label: 'Bank name' },
+      { key: 'function', label: 'Title / Function' },
       { key: 'email', label: 'E-mail (external travellers; staff use their account e-mail)', type: 'email' },
       { key: 'active', label: 'Status', type: 'select', options: ACTIVE_OPTIONS },
     ]}

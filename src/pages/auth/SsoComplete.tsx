@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { useAuth } from '../auth/AuthContext';
-import { errorMessage } from '../api/client';
-import { Alert } from '../ui/Alert';
-import { Card } from '../ui/Card';
-import { PublicLayout } from '../layout/PublicLayout';
+import { useAuth } from '@/auth/AuthContext';
+import { errorMessage } from '@/api/client';
+import { Alert } from '@/components/ui/Alert';
+import { Card } from '@/components/ui/Card';
+import { PublicLayout } from '@/components/layout/PublicLayout';
 
 /** Only same-site paths. Anything else goes to the home page. */
 function safeNext(value: string | null): string {

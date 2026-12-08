@@ -1,17 +1,17 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { errorMessage } from '../../api/client';
-import { systemApi } from '../../api/system';
-import { formatAge, formatDate } from '../../lib/format';
-import { Button } from '../../ui/Button';
-import { Card } from '../../ui/Card';
-import { ErrorState } from '../../ui/ErrorState';
-import { Icon, type IconName } from '../../ui/Icon';
-import { PageSpinner } from '../../ui/Spinner';
-import { StatusBadge, humanize } from '../../ui/StatusBadge';
-import { useToast } from '../../ui/Toast';
-import { cx } from '../../ui/cx';
+import { errorMessage } from '@/api/client';
+import { systemApi } from '@/api/system';
+import { formatAge, formatDate } from '@/lib/format';
+import { Button } from '@/components/ui/Button';
+import { Card } from '@/components/ui/Card';
+import { ErrorState } from '@/components/ui/ErrorState';
+import { Icon, type IconName } from '@/components/ui/Icon';
+import { PageSpinner } from '@/components/ui/Spinner';
+import { StatusBadge, humanize } from '@/components/ui/StatusBadge';
+import { useToast } from '@/components/ui/Toast';
+import { cx } from '@/components/ui/cx';
 
 function Tile({ value, label, tone, to, icon }: { value: number; label: string; tone: 'ok' | 'warn' | 'bad'; to?: string; icon: IconName }) {
   const body = (

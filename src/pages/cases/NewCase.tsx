@@ -1,16 +1,16 @@
 import { useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { ApiError, errorMessage } from '../api/client';
-import { casesApi } from '../api/cases';
-import { lookupsApi } from '../api/lookups';
-import { Alert } from '../ui/Alert';
-import { Button } from '../ui/Button';
-import { Card } from '../ui/Card';
-import { Field, fieldAria } from '../ui/Field';
-import { Input, Select } from '../ui/Input';
-import { PageHeader } from '../ui/PageHeader';
-import '../styles/NewCase.css'
+import { ApiError, errorMessage } from '@/api/client';
+import { casesApi } from '@/api/cases';
+import { lookupsApi } from '@/api/lookups';
+import { Alert } from '@/components/ui/Alert';
+import { Button } from '@/components/ui/Button';
+import { Card } from '@/components/ui/Card';
+import { Field, fieldAria } from '@/components/ui/Field';
+import { Input, Select } from '@/components/ui/Input';
+import { PageHeader } from '@/components/ui/PageHeader';
+import './NewCase.css'
 
 /** Creates a case + PR-01 draft, then opens the PR-01 document to fill in the rest. */
 export function NewCase() {

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { authApi } from '../../api/auth';
-import { Spinner } from '../../ui/Spinner';
+import { authApi } from '@/api/auth';
+import { Spinner } from '@/components/ui/Spinner';
 
 /** The signed-in user's saved signature (GET /me/signature as a blob). `version` busts the cache after replace/delete. */
 export function SavedSignatureImage({ className = 'sig-preview', version = 0 }: { className?: string; version?: number }) {

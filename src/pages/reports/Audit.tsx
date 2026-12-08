@@ -1,14 +1,14 @@
 import { useState } from 'react';
 import { useInfiniteQuery } from '@tanstack/react-query';
-import { auditApi } from '../api/audit';
-import type { AuditFilter } from '../api/types';
-import { AuditTable } from '../features/documents/AuditTable';
-import { Button } from '../ui/Button';
-import { ErrorState } from '../ui/ErrorState';
-import { Field, fieldAria } from '../ui/Field';
-import { Input } from '../ui/Input';
-import { PageHeader } from '../ui/PageHeader';
-import { PageSpinner } from '../ui/Spinner';
+import { auditApi } from '@/api/audit';
+import type { AuditFilter } from '@/api/types';
+import { AuditTable } from '@/features/documents/AuditTable';
+import { Button } from '@/components/ui/Button';
+import { ErrorState } from '@/components/ui/ErrorState';
+import { Field, fieldAria } from '@/components/ui/Field';
+import { Input } from '@/components/ui/Input';
+import { PageHeader } from '@/components/ui/PageHeader';
+import { PageSpinner } from '@/components/ui/Spinner';
 
 export function Audit() {
   const [draft, setDraft] = useState<AuditFilter>({});

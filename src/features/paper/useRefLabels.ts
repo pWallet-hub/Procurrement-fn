@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { lookupsApi } from '../../api/lookups';
+import { lookupsApi } from '@/api/lookups';
 
 export interface RefLabels {
   user: (id: string) => string | undefined;

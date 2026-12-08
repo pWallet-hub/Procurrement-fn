@@ -1,5 +1,5 @@
 import { createContext, useContext } from 'react';
-import type { User } from '../api/types';
+import type { User } from '@/api/types';
 
 export type LoginResult = { kind: 'ok' } | { kind: 'totp'; challengeToken: string };
 

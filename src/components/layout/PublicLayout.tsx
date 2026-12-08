@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { cx } from '../ui/cx';
+import { cx } from '@/components/ui/cx';
 
 /** Shared frame for pages without the app shell (login, invite, supplier signing, verify): logo on top, centered content. */
 export function PublicLayout({ children, wide, auth }: { children: ReactNode; wide?: boolean; auth?: boolean }) {

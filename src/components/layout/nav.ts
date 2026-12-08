@@ -1,6 +1,6 @@
-import type { Role } from '../api/types';
-import type { IconName } from '../ui/Icon';
-import { AUDIT_ROLES, CASE_CREATOR_ROLES, REPORT_ROLES } from '../auth/permissions';
+import type { Role } from '@/api/types';
+import type { IconName } from '@/components/ui/Icon';
+import { AUDIT_ROLES, CASE_CREATOR_ROLES, REPORT_ROLES } from '@/auth/permissions';
 
 export interface NavItem {
   to: string;

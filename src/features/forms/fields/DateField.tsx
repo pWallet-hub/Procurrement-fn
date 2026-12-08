@@ -1,9 +1,9 @@
 import { useEffect } from 'react';
-import { Button } from '../../../ui/Button';
-import { Field, fieldAria } from '../../../ui/Field';
-import { Input } from '../../../ui/Input';
-import { formatDate, todayIso } from '../../../lib/format';
-import type { FieldProps } from '../types';
+import { Button } from '@/components/ui/Button';
+import { Field, fieldAria } from '@/components/ui/Field';
+import { Input } from '@/components/ui/Input';
+import { formatDate, todayIso } from '@/lib/format';
+import type { FieldProps } from '@/features/forms/types';
 
 /**
  * Stored as an ISO date string (empty -> null). Native picker + a "Today" shortcut; the chosen date is also shown as dd/mm/yyyy.

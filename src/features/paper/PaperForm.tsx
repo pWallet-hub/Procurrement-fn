@@ -1,8 +1,8 @@
 import { Fragment, useMemo } from 'react';
-import type { FieldDef, Section, Template, Doc } from '../../api/types';
-import { useAuth } from '../../auth/AuthContext';
-import { evalCondition, isVisible } from '../forms/conditions';
-import { cx } from '../../ui/cx';
+import type { FieldDef, Section, Template, Doc } from '@/api/types';
+import { useAuth } from '@/auth/AuthContext';
+import { evalCondition, isVisible } from '@/features/forms/conditions';
+import { cx } from '@/components/ui/cx';
 import { ContractPaper } from './ContractPaper';
 import { isEmpty, paperDate } from './format';
 import { resolvePaper, type ResolvedPaper } from './paperMeta';

@@ -1,4 +1,4 @@
-import { Spinner } from '../../ui/Spinner';
+import { Spinner } from '@/components/ui/Spinner';
 import type { SaveStatus } from './useDocumentEditor';
 
 const LABELS: Record<SaveStatus, string> = {

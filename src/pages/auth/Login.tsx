@@ -1,15 +1,15 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
-import { useAuth } from '../auth/AuthContext';
-import { API_BASE, errorMessage } from '../api/client';
-import { authApi } from '../api/auth';
-import { Alert } from '../ui/Alert';
-import { Button } from '../ui/Button';
-import { Card } from '../ui/Card';
-import { PublicLayout } from '../layout/PublicLayout';
-import { Field, fieldAria } from '../ui/Field';
-import { Input } from '../ui/Input';
-import { PasswordInput } from '../ui/PasswordInput';
+import { useAuth } from '@/auth/AuthContext';
+import { API_BASE, errorMessage } from '@/api/client';
+import { authApi } from '@/api/auth';
+import { Alert } from '@/components/ui/Alert';
+import { Button } from '@/components/ui/Button';
+import { Card } from '@/components/ui/Card';
+import { PublicLayout } from '@/components/layout/PublicLayout';
+import { Field, fieldAria } from '@/components/ui/Field';
+import { Input } from '@/components/ui/Input';
+import { PasswordInput } from '@/components/ui/PasswordInput';
 
 /** Messages for the codes the API puts in /login?sso_error=... after an AFS sign-in. */
 const SSO_MESSAGES: Record<string, string> = {

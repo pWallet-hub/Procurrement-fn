@@ -1,15 +1,15 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { useInfiniteQuery } from '@tanstack/react-query';
-import { documentsApi } from '../api/documents';
-import { formatDateTime } from '../lib/format';
-import { Button } from '../ui/Button';
-import { EmptyState } from '../ui/EmptyState';
-import { Icon } from '../ui/Icon';
-import { ErrorState } from '../ui/ErrorState';
-import { PageHeader } from '../ui/PageHeader';
-import { PageSpinner } from '../ui/Spinner';
-import { StatusBadge } from '../ui/StatusBadge';
-import { DataTable } from '../ui/Table';
+import { documentsApi } from '@/api/documents';
+import { formatDateTime } from '@/lib/format';
+import { Button } from '@/components/ui/Button';
+import { EmptyState } from '@/components/ui/EmptyState';
+import { Icon } from '@/components/ui/Icon';
+import { ErrorState } from '@/components/ui/ErrorState';
+import { PageHeader } from '@/components/ui/PageHeader';
+import { PageSpinner } from '@/components/ui/Spinner';
+import { StatusBadge } from '@/components/ui/StatusBadge';
+import { DataTable } from '@/components/ui/Table';
 
 /** List of standalone documents (GR-06 requests, IM-08 memos, TC-10 travel clearances) visible to the user. */
 export function StandaloneList({ docType, title, basePath, noun }: { docType: string; title: string; basePath: string; /** "request", "memo"... */ noun: string }) {

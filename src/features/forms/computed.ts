@@ -1,4 +1,4 @@
-import type { FieldDef, Template } from '../../api/types';
+import type { FieldDef, Template } from '@/api/types';
 import { isServerFilled } from './conditions';
 
 type Data = Record<string, unknown>;

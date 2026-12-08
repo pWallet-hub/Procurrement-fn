@@ -1,6 +1,6 @@
-import { Field, fieldAria } from '../../../ui/Field';
-import { Select } from '../../../ui/Input';
-import type { FieldProps } from '../types';
+import { Field, fieldAria } from '@/components/ui/Field';
+import { Select } from '@/components/ui/Input';
+import type { FieldProps } from '@/features/forms/types';
 
 export interface RefOption {
   id: string;

@@ -1,20 +1,20 @@
 import { useEffect, useState, type MouseEvent } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useInfiniteQuery } from '@tanstack/react-query';
-import { documentsApi } from '../api/documents';
-import { errorMessage } from '../api/client';
-import type { Doc } from '../api/types';
-import { downloadBlob } from '../lib/download';
-import { formatDate } from '../lib/format';
-import { Button } from '../ui/Button';
-import { EmptyState } from '../ui/EmptyState';
-import { ErrorState } from '../ui/ErrorState';
-import { Icon } from '../ui/Icon';
-import { Input } from '../ui/Input';
-import { PageHeader } from '../ui/PageHeader';
-import { PageSpinner } from '../ui/Spinner';
-import { DataTable } from '../ui/Table';
-import { useToast } from '../ui/Toast';
+import { documentsApi } from '@/api/documents';
+import { errorMessage } from '@/api/client';
+import type { Doc } from '@/api/types';
+import { downloadBlob } from '@/lib/download';
+import { formatDate } from '@/lib/format';
+import { Button } from '@/components/ui/Button';
+import { EmptyState } from '@/components/ui/EmptyState';
+import { ErrorState } from '@/components/ui/ErrorState';
+import { Icon } from '@/components/ui/Icon';
+import { Input } from '@/components/ui/Input';
+import { PageHeader } from '@/components/ui/PageHeader';
+import { PageSpinner } from '@/components/ui/Spinner';
+import { DataTable } from '@/components/ui/Table';
+import { useToast } from '@/components/ui/Toast';
 
 /** Groups of forms people look for together; `types` is sent as the doc_type filter. */
 const KINDS = [

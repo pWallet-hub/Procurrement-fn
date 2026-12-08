@@ -1,11 +1,11 @@
 import { useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { signingApi } from '../api/signing';
-import { PublicLayout } from '../layout/PublicLayout';
-import { Badge } from '../ui/Badge';
-import { cx } from '../ui/cx';
-import { ErrorState } from '../ui/ErrorState';
-import { PageSpinner } from '../ui/Spinner';
+import { signingApi } from '@/api/signing';
+import { PublicLayout } from '@/components/layout/PublicLayout';
+import { Badge } from '@/components/ui/Badge';
+import { cx } from '@/components/ui/cx';
+import { ErrorState } from '@/components/ui/ErrorState';
+import { PageSpinner } from '@/components/ui/Spinner';
 
 const LABELS: Record<string, string> = {
   content_hash: 'Document content matches the signed fingerprint',

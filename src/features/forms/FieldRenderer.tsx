@@ -1,8 +1,8 @@
 import { useFormContext } from './FormContext';
 import { getFieldComponent, WIDE_TYPES } from './registry';
-import { cx } from '../../ui/cx';
+import { cx } from '@/components/ui/cx';
 import { isRequired, isServerFilled, isVisible } from './conditions';
-import type { FieldDef } from '../../api/types';
+import type { FieldDef } from '@/api/types';
 import type { Errors } from './types';
 import { withHint } from './problems';
 

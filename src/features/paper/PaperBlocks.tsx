@@ -1,6 +1,6 @@
 import { Fragment, type ReactNode } from 'react';
-import type { FieldDef, Template } from '../../api/types';
-import { cx } from '../../ui/cx';
+import type { FieldDef, Template } from '@/api/types';
+import { cx } from '@/components/ui/cx';
 import { isMoney, looksLikeId, optionLabel, paperDate, paperMoney, paperNumber } from './format';
 import { expandBlocks, fieldMap, inlinePieces, type FlatBlock, type InlineCtx, type LayoutField, type PaperBlock, type PaperCell, type Piece } from './layoutCore';
 import { SignatureMark, type SignOffSlot } from './SignOff';

@@ -1,6 +1,6 @@
 import { NavLink, Outlet } from 'react-router-dom';
-import { PageHeader } from '../../ui/PageHeader';
-import { cx } from '../../ui/cx';
+import { PageHeader } from '@/components/ui/PageHeader';
+import { cx } from '@/components/ui/cx';
 
 const LINKS = [
   ['overview', 'Overview'],

@@ -1,16 +1,16 @@
-import { humanize } from '../ui/StatusBadge';
+import { humanize } from '@/components/ui/StatusBadge';
 import { useState } from 'react';
-import { authApi } from '../api/auth';
-import { errorMessage } from '../api/client';
-import { useAuth } from '../auth/AuthContext';
-import { Alert } from '../ui/Alert';
-import { Button } from '../ui/Button';
-import { Card } from '../ui/Card';
-import { Field, fieldAria } from '../ui/Field';
-import { Input } from '../ui/Input';
-import { PageHeader } from '../ui/PageHeader';
-import { PasswordInput } from '../ui/PasswordInput';
-import { MySignature } from '../features/signing/MySignature';
+import { authApi } from '@/api/auth';
+import { errorMessage } from '@/api/client';
+import { useAuth } from '@/auth/AuthContext';
+import { Alert } from '@/components/ui/Alert';
+import { Button } from '@/components/ui/Button';
+import { Card } from '@/components/ui/Card';
+import { Field, fieldAria } from '@/components/ui/Field';
+import { Input } from '@/components/ui/Input';
+import { PageHeader } from '@/components/ui/PageHeader';
+import { PasswordInput } from '@/components/ui/PasswordInput';
+import { MySignature } from '@/features/signing/MySignature';
 
 /** Account details + TOTP enrolment (setup -> show secret -> confirm with a code). */
 export function Profile() {

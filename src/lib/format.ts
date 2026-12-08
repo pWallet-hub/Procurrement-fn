@@ -1,4 +1,4 @@
-import type { Money } from '../api/types';
+import type { Money } from '@/api/types';
 
 export function formatNumber(n: number): string {
   return new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 }).format(n);

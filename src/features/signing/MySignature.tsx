@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import { authApi } from '../../api/auth';
-import { errorMessage } from '../../api/client';
-import { useAuth } from '../../auth/AuthContext';
-import { Alert } from '../../ui/Alert';
-import { Button } from '../../ui/Button';
-import { Card } from '../../ui/Card';
-import { useToast } from '../../ui/Toast';
+import { authApi } from '@/api/auth';
+import { errorMessage } from '@/api/client';
+import { useAuth } from '@/auth/AuthContext';
+import { Alert } from '@/components/ui/Alert';
+import { Button } from '@/components/ui/Button';
+import { Card } from '@/components/ui/Card';
+import { useToast } from '@/components/ui/Toast';
 import { SavedSignatureImage } from './SavedSignatureImage';
 import { SignatureInput, type SignatureValue } from './SignatureInput';
 

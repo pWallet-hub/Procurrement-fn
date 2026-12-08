@@ -1,6 +1,6 @@
-import type { FieldDef, Template } from '../../api/types';
-import { fillPlaceholders } from '../forms/placeholders';
-import { isVisible } from '../forms/conditions';
+import type { FieldDef, Template } from '@/api/types';
+import { fillPlaceholders } from '@/features/forms/placeholders';
+import { isVisible } from '@/features/forms/conditions';
 import { isEmpty } from './format';
 import type { ResolvedPaper } from './paperMeta';
 import { SignOffGrid, type SignOffSlot } from './SignOff';

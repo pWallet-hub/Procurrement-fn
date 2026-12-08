@@ -1,11 +1,11 @@
 import { useNavigate } from 'react-router-dom';
 import { useMutation } from '@tanstack/react-query';
-import { documentsApi } from '../api/documents';
-import { errorMessage } from '../api/client';
-import { Alert } from '../ui/Alert';
-import { Button } from '../ui/Button';
-import { Card } from '../ui/Card';
-import { PageHeader } from '../ui/PageHeader';
+import { documentsApi } from '@/api/documents';
+import { errorMessage } from '@/api/client';
+import { Alert } from '@/components/ui/Alert';
+import { Button } from '@/components/ui/Button';
+import { Card } from '@/components/ui/Card';
+import { PageHeader } from '@/components/ui/PageHeader';
 
 /** Creates an empty standalone draft (POST /documents) and opens it. */
 export function StandaloneNew({ docType, title, basePath, listLabel }: { docType: string; title: string; basePath: string; listLabel: string }) {

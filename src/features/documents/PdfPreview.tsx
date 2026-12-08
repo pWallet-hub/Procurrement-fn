@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
-import { documentsApi } from '../../api/documents';
-import { errorMessage } from '../../api/client';
-import { Alert } from '../../ui/Alert';
-import { Button } from '../../ui/Button';
-import { PageSpinner } from '../../ui/Spinner';
-import { downloadBlob } from '../../lib/download';
+import { documentsApi } from '@/api/documents';
+import { errorMessage } from '@/api/client';
+import { Alert } from '@/components/ui/Alert';
+import { Button } from '@/components/ui/Button';
+import { PageSpinner } from '@/components/ui/Spinner';
+import { downloadBlob } from '@/lib/download';
 
 /** Fetches the PDF with the auth header and shows it from a blob URL (an <iframe> cannot send headers). */
 export function PdfPreview({ documentId, filename }: { documentId: string; filename: string }) {

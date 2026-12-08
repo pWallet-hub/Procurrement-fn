@@ -1,26 +1,26 @@
 import { Fragment, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { ApiError, errorMessage } from '../api/client';
-import { downloadBlob } from '../lib/download';
-import { casesApi } from '../api/cases';
-import type { Case, Stage } from '../api/types';
-import { useAuth } from '../auth/AuthContext';
-import { can, hasRole } from '../auth/permissions';
-import { DeliveryForm } from '../features/cases/DeliveryForm';
-import { ReasonModal } from '../features/cases/ReasonModal';
-import { Stepper } from '../features/cases/Stepper';
-import { AuditTable } from '../features/documents/AuditTable';
-import { formatDate, formatNumber } from '../lib/format';
-import { Alert } from '../ui/Alert';
-import { Button } from '../ui/Button';
-import { Card } from '../ui/Card';
-import { Icon } from '../ui/Icon';
-import { ErrorState } from '../ui/ErrorState';
-import { PageHeader } from '../ui/PageHeader';
-import { PageSpinner } from '../ui/Spinner';
-import { StatusBadge, humanize } from '../ui/StatusBadge';
-import { useToast } from '../ui/Toast';
+import { ApiError, errorMessage } from '@/api/client';
+import { downloadBlob } from '@/lib/download';
+import { casesApi } from '@/api/cases';
+import type { Case, Stage } from '@/api/types';
+import { useAuth } from '@/auth/AuthContext';
+import { can, hasRole } from '@/auth/permissions';
+import { DeliveryForm } from '@/features/cases/DeliveryForm';
+import { ReasonModal } from '@/features/cases/ReasonModal';
+import { Stepper } from '@/features/cases/Stepper';
+import { AuditTable } from '@/features/documents/AuditTable';
+import { formatDate, formatNumber } from '@/lib/format';
+import { Alert } from '@/components/ui/Alert';
+import { Button } from '@/components/ui/Button';
+import { Card } from '@/components/ui/Card';
+import { Icon } from '@/components/ui/Icon';
+import { ErrorState } from '@/components/ui/ErrorState';
+import { PageHeader } from '@/components/ui/PageHeader';
+import { PageSpinner } from '@/components/ui/Spinner';
+import { StatusBadge, humanize } from '@/components/ui/StatusBadge';
+import { useToast } from '@/components/ui/Toast';
 
 /** Which document types may be started in each stage (backend enforces the real rule). */
 function creatableDocTypes(c: Case): string[] {

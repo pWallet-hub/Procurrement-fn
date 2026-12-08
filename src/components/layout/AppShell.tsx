@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { useAuth } from '../auth/AuthContext';
-import { hasRole } from '../auth/permissions';
-import { notificationsApi } from '../api/notifications';
-import { systemApi } from '../api/system';
-import { Icon } from '../ui/Icon';
-import { cx } from '../ui/cx';
+import { useAuth } from '@/auth/AuthContext';
+import { hasRole } from '@/auth/permissions';
+import { notificationsApi } from '@/api/notifications';
+import { systemApi } from '@/api/system';
+import { Icon } from '@/components/ui/Icon';
+import { cx } from '@/components/ui/cx';
 import { CREATE_ITEMS, NAV_GROUPS } from './nav';
 
 function initials(name?: string) {

@@ -195,7 +195,11 @@
 .pf-grid--dashed { border: 1.5px dashed #8fbf6a; }
 .pf-grid--dashed td, .pf-grid--dashed th { border: 0; }
 .pf-grid--none td, .pf-grid--none th { border: 0; padding-left: 0; }
-.pf-grid--none .pf-cell--box { border: 1px solid var(--paper-line); padding-left: 0.2cm; }
+/* a boxed cell outside a frame is a stamp box (TC-10 visa of the hosting institution): green, as on the form */
+.pf-grid--none .pf-cell--box { border: 1.2px solid #70ad47; padding-left: 0.3cm; }
+/* TC-10: the "Issued to" box and the approval / visa area are set in a serif face on the printed clearance */
+.pf-grid--dashed, .pf-grid--none { font-family: 'Times New Roman', Times, 'Liberation Serif', Georgia, serif; font-size: 1.08em; }
+.pf-grid--dashed td { padding: 0.2cm 0.35cm; }
 .pf-cell--label { background: var(--paper-label-bg); font-weight: 700 !important; }
 .pf-cell--head { background: var(--paper-head-bg); font-weight: 700 !important; text-align: left; }
 .pf-cell--note { background: var(--paper-note-bg); }
