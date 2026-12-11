@@ -1,5 +1,5 @@
 import { useId, useMemo, useState, type ReactNode } from 'react';
-import type { Template } from '../../api/types';
+import type { Template } from '@/api/types';
 import { FieldRenderer } from './FieldRenderer';
 import { FormContext } from './FormContext';
 import { evalCondition } from './conditions';
@@ -7,7 +7,7 @@ import { describePath } from './paths';
 import { fillPlaceholders } from './placeholders';
 import type { Errors } from './types';
 import { problemSentence } from './problems';
-import '../../styles/Formrenderer.css';
+import './FormRenderer.css';
 
 interface Props {
   template: Template;
@@ -82,7 +82,7 @@ export function FormRenderer({ template, data, onChange, errors = {}, hints = {}
           </details>
         )}
         {template.schema.sections.map((section) =>
-          evalCondition(section.visible_if, data) ? (
+          !section.hidden && evalCondition(section.visible_if, data) ? (
             <fieldset key={section.key} className="form-section">
               <legend className="form-section__title">{section.title}</legend>
               {section.description && <p className="form-section__desc">{fillPlaceholders(section.description, data)}</p>}

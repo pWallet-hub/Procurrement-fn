@@ -1,0 +1,17 @@
+/*
+ * Paper view: every document drawn like its printed AfS-Rwanda form (features/paper).
+ * The first files are the original paper.css, split in place with every rule unchanged and in the same order:
+ *   sheet.css        the sheet, its tokens (--paper-*), header box, fill-in lines, check boxes, sign-off grid
+ *   layout.css       printed layouts (template.schema.paper.blocks): headings, grids, cells
+ *   forms/gr-06.css  GR-06 sections B, E and F
+ * Per-form styles live in forms/<code>.css, scoped with .paper[data-form="<code>"] so they cannot change another form:
+ *   forms/tc-10.css  TC-10 travel clearance
+ *   forms/contract.css, responsive.css (phones), print.css (A4)
+ */
+@import './sheet.css';
+@import './layout.css';
+@import './forms/gr-06.css';
+@import './forms/tc-10.css';
+@import './forms/contract.css';
+@import './responsive.css';
+@import './print.css';

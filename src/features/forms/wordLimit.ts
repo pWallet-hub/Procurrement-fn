@@ -1,4 +1,4 @@
-export const DEFAULT_TEXTAREA_WORD_LIMIT = 15;
+export const DEFAULT_TEXTAREA_WORD_LIMIT = 50;
 
 function normalizedLabel(label: string): string {
   return label.toLocaleLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
@@ -15,7 +15,7 @@ export function isNotedDetails(label: string): boolean {
 export function getFieldWordLimit(label: string, configuredLimit?: number): number {
   const normalized = normalizedLabel(label);
   const fieldLimit = normalized === 'item fee description'
-    ? 5 // remove this special case if this field should also allow 15
+    ? 5 // remove this special case if this field should also allow the default limit
     : DEFAULT_TEXTAREA_WORD_LIMIT;
   return Math.min(configuredLimit ?? fieldLimit, fieldLimit);
 }

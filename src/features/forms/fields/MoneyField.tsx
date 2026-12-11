@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import type { Currency, Money } from '../../../api/types';
-import { Field, fieldAria } from '../../../ui/Field';
-import { Input, Select } from '../../../ui/Input';
-import type { FieldProps } from '../types';
+import type { Currency, Money } from '@/api/types';
+import { Field, fieldAria } from '@/components/ui/Field';
+import { Input, Select } from '@/components/ui/Input';
+import type { FieldProps } from '@/features/forms/types';
 
 const CURRENCIES: Currency[] = ['RWF', 'USD', 'EUR'];
 

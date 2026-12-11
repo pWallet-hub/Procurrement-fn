@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { documentsApi } from '../../api/documents';
+import { documentsApi } from '@/api/documents';
 
 /** Signature image fetched with the bearer token and shown from an object URL. `fallback` is shown if it cannot be loaded. */
 export function SignatureImage({

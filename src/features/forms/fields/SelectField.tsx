@@ -1,6 +1,6 @@
-import { Field, fieldAria } from '../../../ui/Field';
-import { Input, Select } from '../../../ui/Input';
-import type { FieldProps } from '../types';
+import { Field, fieldAria } from '@/components/ui/Field';
+import { Input, Select } from '@/components/ui/Input';
+import type { FieldProps } from '@/features/forms/types';
 
 /** With allow_other an "Other" option (value "other") reveals a text input stored in `${key}_other`. */
 export function SelectField({ field, id, value, onChange, otherValue, onOtherChange, error, readOnly, required, inline }: FieldProps) {

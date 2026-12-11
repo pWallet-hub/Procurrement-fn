@@ -2,20 +2,20 @@ import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { casesApi } from '../api/cases';
-import type { Stage } from '../api/types';
-import { signingApi } from '../api/signing';
-import { useAuth } from '../auth/AuthContext';
-import { CASE_CREATOR_ROLES, hasRole } from '../auth/permissions';
-import { formatAge, formatDate } from '../lib/format';
-import { Button } from '../ui/Button';
-import { Card } from '../ui/Card';
-import { EmptyState } from '../ui/EmptyState';
-import { ErrorState } from '../ui/ErrorState';
-import { Icon } from '../ui/Icon';
-import { PageSpinner } from '../ui/Spinner';
-import { StatusBadge, humanize } from '../ui/StatusBadge';
-import { cx } from '../ui/cx';
+import { casesApi } from '@/api/cases';
+import type { Stage } from '@/api/types';
+import { signingApi } from '@/api/signing';
+import { useAuth } from '@/auth/AuthContext';
+import { CASE_CREATOR_ROLES, hasRole } from '@/auth/permissions';
+import { formatAge, formatDate } from '@/lib/format';
+import { Button } from '@/components/ui/Button';
+import { Card } from '@/components/ui/Card';
+import { EmptyState } from '@/components/ui/EmptyState';
+import { ErrorState } from '@/components/ui/ErrorState';
+import { Icon } from '@/components/ui/Icon';
+import { PageSpinner } from '@/components/ui/Spinner';
+import { StatusBadge, humanize } from '@/components/ui/StatusBadge';
+import { cx } from '@/components/ui/cx';
 
 const PIPELINE_STAGES: Stage[] = [
   'requisition',

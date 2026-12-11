@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import type { SignMethod } from '../../api/types';
-import { Field, fieldAria } from '../../ui/Field';
-import { FileDropzone } from '../../ui/FileDropzone';
-import { Input } from '../../ui/Input';
-import { Tabs } from '../../ui/Tabs';
+import type { SignMethod } from '@/api/types';
+import { Field, fieldAria } from '@/components/ui/Field';
+import { FileDropzone } from '@/components/ui/FileDropzone';
+import { Input } from '@/components/ui/Input';
+import { Tabs } from '@/components/ui/Tabs';
 import { SavedSignatureImage } from './SavedSignatureImage';
 import { SignaturePad } from './SignaturePad';
 

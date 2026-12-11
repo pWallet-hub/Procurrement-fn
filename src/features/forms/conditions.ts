@@ -1,4 +1,4 @@
-import type { Condition, FieldDef } from '../../api/types';
+import type { Condition, FieldDef } from '@/api/types';
 
 /** Evaluate a template Condition against document.data (field = top level key). */
 export function evalCondition(cond: Condition | undefined, data: Record<string, unknown>): boolean {

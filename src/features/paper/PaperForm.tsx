@@ -1,9 +1,9 @@
 import { Fragment, useMemo, useRef } from 'react';
-import type { FieldDef, Section, Template, Doc } from '../../api/types';
-import { useAuth } from '../../auth/AuthContext';
-import { evalCondition, isVisible } from '../forms/conditions';
-import { cx } from '../../ui/cx';
-import { usePrintFit } from '../../lib/usePrintFit';
+import type { FieldDef, Section, Template, Doc } from '@/api/types';
+import { useAuth } from '@/auth/AuthContext';
+import { evalCondition, isVisible } from '@/features/forms/conditions';
+import { cx } from '@/components/ui/cx';
+import { usePrintFit } from '@/lib/usePrintFit';
 import { ContractPaper } from './ContractPaper';
 import { isEmpty, paperDate } from './format';
 import { resolvePaper, type ResolvedPaper } from './paperMeta';
@@ -37,7 +37,7 @@ export function PaperForm({ template, doc, data, className }: PaperFormProps) {
 
   if (paper.layout === 'contract') {
     return (
-      <article ref={paperRef} className={cx('paper paper--contract', className)} aria-label={paper.title}>
+      <article className={cx('paper paper--contract', className)} aria-label={paper.title} data-form={doc.doc_type}>
         <ContractPaper template={template} paper={paper} data={data} ctx={ctx} documentId={doc.id} slots={slots} />
       </article>
     );
@@ -57,7 +57,7 @@ export function PaperForm({ template, doc, data, className }: PaperFormProps) {
   // forms with a printed layout (template.schema.paper.blocks): drawn exactly like the reference form
   if (paper.blocks) {
     return (
-      <article ref={paperRef} className={cx('paper paper--layout', className)} aria-label={paper.title} lang="en">
+      <article ref={paperRef} className={cx('paper paper--layout', className)} aria-label={paper.title} data-form={doc.doc_type} lang="en">
         <img className="paper__logo" src="/logo.png" alt="Alliance for Science Rwanda" />
         {paper.header === 'title' ? (
           <header className="pf-title">
@@ -82,7 +82,7 @@ export function PaperForm({ template, doc, data, className }: PaperFormProps) {
   );
 
   return (
-    <article ref={paperRef} className={cx('paper', className)} aria-label={paper.title}>
+    <article className={cx('paper', className)} aria-label={paper.title} data-form={doc.doc_type}>
       <img className="paper__logo" src="/logo.png" alt="Alliance for Science Rwanda" />
 
       <HeaderBox paper={paper} headerDate={headerDate} showVersion />

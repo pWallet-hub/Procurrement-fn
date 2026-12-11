@@ -1,9 +1,9 @@
-import { Button } from '../../../ui/Button';
-import { Field } from '../../../ui/Field';
-import { FieldRenderer } from '../FieldRenderer';
-import { todayIso } from '../../../lib/format';
-import { isVisible } from '../conditions';
-import type { FieldProps } from '../types';
+import { Button } from '@/components/ui/Button';
+import { Field } from '@/components/ui/Field';
+import { FieldRenderer } from '@/features/forms/FieldRenderer';
+import { todayIso } from '@/lib/format';
+import { isVisible } from '@/features/forms/conditions';
+import type { FieldProps } from '@/features/forms/types';
 
 type Row = Record<string, unknown>;
 

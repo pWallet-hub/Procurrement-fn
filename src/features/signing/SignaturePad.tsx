@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef } from 'react';
-import { Button } from '../../ui/Button';
+import { Button } from '@/components/ui/Button';
 
 /**
  * Canvas signature pad. Pointer events cover mouse, pen and touch (touch-action:none in CSS stops scrolling).

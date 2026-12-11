@@ -1,4 +1,4 @@
-import { ApiError, errorMessage } from '../../api/client';
+import { ApiError, errorMessage } from '@/api/client';
 
 /**
  * Server validation messages are short ("required", "is before the date of request (07/10/2026)").

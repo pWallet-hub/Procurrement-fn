@@ -1,4 +1,4 @@
-import type { FieldDef, Money } from '../../api/types';
+import type { FieldDef, Money } from '@/api/types';
 
 /** ISO date -> dd/mm/yyyy as printed on the forms. */
 export function paperDate(v: unknown): string {

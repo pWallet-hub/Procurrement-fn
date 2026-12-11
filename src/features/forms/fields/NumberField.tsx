@@ -1,6 +1,6 @@
-import { Field, fieldAria } from '../../../ui/Field';
-import { Input } from '../../../ui/Input';
-import type { FieldProps } from '../types';
+import { Field, fieldAria } from '@/components/ui/Field';
+import { Input } from '@/components/ui/Input';
+import type { FieldProps } from '@/features/forms/types';
 
 /** Stored as a number (empty -> null). */
 export function NumberField({ field, id, value, onChange, error, readOnly, required, inline }: FieldProps) {

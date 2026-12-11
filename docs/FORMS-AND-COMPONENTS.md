@@ -6,7 +6,7 @@ Links are relative to this file (`Procurrement-fn/docs/`).
 
 ## How a business form gets on screen
 
-The ten AfS-Rwanda forms (PR-01 to TC-10, plus the contract) have **no page of their own**. Their fields, sections, signers and printed layout come from the API as a template (defined in the backend at `Procurrement-bn/src/templates/definitions/`). Every one of them opens at `/documents/:id` in [DocumentPage.tsx](../src/pages/DocumentPage.tsx), which shows the template through these tabs:
+The ten AfS-Rwanda forms (PR-01 to TC-10, plus the contract) have **no page of their own**. Their fields, sections, signers and printed layout come from the API as a template (defined in the backend at `Procurrement-bn/src/templates/definitions/`). Every one of them opens at `/documents/:id` in [DocumentPage.tsx](../src/pages/documents/DocumentPage.tsx), which shows the template through these tabs:
 
 | Tab | Component | What it shows |
 |---|---|---|
@@ -27,12 +27,12 @@ What this means for UI work:
 
 - **Restyle a field type once and it changes on every form.** The field type is looked up in [registry.ts](../src/features/forms/registry.ts). For example, a `money` field always renders [MoneyField](../src/features/forms/fields/MoneyField.tsx).
 - **Changing which fields a form has, their labels, order or sections is a backend change** (the template definitions), not a frontend one.
-- **The paper view copies the scanned originals** in `Procurrement-bn/docs/reference-forms`. Its layout lives in the backend at `src/templates/definitions/layouts.ts` and `paper.ts`. The frontend draws it with [PaperBlocks](../src/features/paper/PaperBlocks.tsx) (all forms except the contract) or [ContractPaper](../src/features/paper/ContractPaper.tsx) (the contract). Both use [SignOff](../src/features/paper/SignOff.tsx) for the Name / Signature / Date grid, and the styles are in [paper.css](../src/styles/paper.css), which is also used for printing.
+- **The paper view copies the scanned originals** in `Procurrement-bn/docs/reference-forms`. Its layout lives in the backend at `src/templates/definitions/layouts.ts` and `paper.ts`. The frontend draws it with [PaperBlocks](../src/features/paper/PaperBlocks.tsx) (all forms except the contract) or [ContractPaper](../src/features/paper/ContractPaper.tsx) (the contract). Both use [SignOff](../src/features/paper/SignOff.tsx) for the Name / Signature / Date grid, and the styles are in [styles/paper/](../src/styles/paper/index.css) (one file per form in `forms/`, e.g. [tc-10.css](../src/styles/paper/forms/tc-10.css)), which is also used for printing.
 - **Styles:** design tokens are in [theme.css](../src/styles/theme.css). Edit-form layout (`form-section`, `form-field`, `form-field--wide`, `form-errors`) is in [forms.css](../src/styles/forms.css). Primitives are in [components.css](../src/styles/components.css).
 
 ## Field components and the UI primitives they use
 
-| Field type (template) | Component | Built from (`src/ui/`) | Notes |
+| Field type (template) | Component | Built from (`src/components/ui/`) | Notes |
 |---|---|---|---|
 | `text` | [TextField](../src/features/forms/fields/TextField.tsx) | Field, Input | Also the fallback for an unknown type. |
 | `textarea` | [TextareaField](../src/features/forms/fields/TextareaField.tsx) | Field, Textarea | Full width. |
@@ -82,7 +82,7 @@ Each form below lists where it is opened, its field components, its paper view a
 
 ### PR-01: Procurement Requisition
 
-- **Where:** Case, stage *Requisition*. Created with the case from **Cases → New case** ([NewCase.tsx](../src/pages/NewCase.tsx)).
+- **Where:** Case, stage *Requisition*. Created with the case from **Cases → New case** ([NewCase.tsx](../src/pages/cases/NewCase.tsx)).
 - **Field components:** [BudgetLineRefField](../src/features/forms/fields/BudgetLineRefField.tsx), [CheckboxGroupField](../src/features/forms/fields/CheckboxGroupField.tsx), [ComputedField](../src/features/forms/fields/ComputedField.tsx), [DateField](../src/features/forms/fields/DateField.tsx), [MoneyField](../src/features/forms/fields/MoneyField.tsx), [NumberField](../src/features/forms/fields/NumberField.tsx), [TableField](../src/features/forms/fields/TableField.tsx), [TextField](../src/features/forms/fields/TextField.tsx), [TextareaField](../src/features/forms/fields/TextareaField.tsx), [UserRefField](../src/features/forms/fields/UserRefField.tsx)
 - **Paper view:** [PaperBlocks](../src/features/paper/PaperBlocks.tsx) with the boxed header + [SignOff](../src/features/paper/SignOff.tsx)
 - **Signers, in order:** Prepared / Requested by (`requesting_staff`) → Received & Checked by Accountant (`accountant`) → PI Initial Authorization (`pi`)
@@ -102,7 +102,7 @@ Each form below lists where it is opened, its field components, its paper view a
 
 ### QC-02: Supplier Quotation Collection Register
 
-- **Where:** Case, stage *Quotation*. Added from the case page ([CaseDetail.tsx](../src/pages/CaseDetail.tsx)).
+- **Where:** Case, stage *Quotation*. Added from the case page ([CaseDetail.tsx](../src/pages/cases/CaseDetail.tsx)).
 - **Field components:** [CaseRefField](../src/features/forms/fields/CaseRefField.tsx), [CheckboxGroupField](../src/features/forms/fields/CheckboxGroupField.tsx), [DateField](../src/features/forms/fields/DateField.tsx), [FileField](../src/features/forms/fields/FileField.tsx), [MoneyField](../src/features/forms/fields/MoneyField.tsx), [RadioField](../src/features/forms/fields/RadioField.tsx), [SupplierRefField](../src/features/forms/fields/SupplierRefField.tsx), [TableField](../src/features/forms/fields/TableField.tsx), [TextField](../src/features/forms/fields/TextField.tsx), [TextareaField](../src/features/forms/fields/TextareaField.tsx)
 - **Paper view:** [PaperBlocks](../src/features/paper/PaperBlocks.tsx) with the boxed header + [SignOff](../src/features/paper/SignOff.tsx)
 - **Signers, in order:** Prepared / Collected by (`accountant`) → Checked by Accountant (`accountant`) → Requesting Staff acknowledgement (`requesting_staff`)
@@ -197,7 +197,7 @@ Each form below lists where it is opened, its field components, its paper view a
 
 ### CONTRACT: Financial Contract for the Provision of Event Management Service Tools, Communication Materials, and Other Supplies
 
-- **Where:** Case, stage *Purchase order*, only when the case needs a contract. The supplier signs on the public page `/sign/:token` ([ExternalSign.tsx](../src/pages/ExternalSign.tsx)).
+- **Where:** Case, stage *Purchase order*, only when the case needs a contract. The supplier signs on the public page `/sign/:token` ([ExternalSign.tsx](../src/pages/public/ExternalSign.tsx)).
 - **Field components:** [CaseRefField](../src/features/forms/fields/CaseRefField.tsx), [MoneyField](../src/features/forms/fields/MoneyField.tsx), [NumberField](../src/features/forms/fields/NumberField.tsx), [SupplierRefField](../src/features/forms/fields/SupplierRefField.tsx), [TableField](../src/features/forms/fields/TableField.tsx), [TextField](../src/features/forms/fields/TextField.tsx)
 - **Paper view:** [ContractPaper](../src/features/paper/ContractPaper.tsx) (contract layout, clauses with placeholders) + [SignOff](../src/features/paper/SignOff.tsx)
 - **Signers, in order:** For AfS-Rwanda (`pi`) → For the Supplier (`supplier`, external)
@@ -251,7 +251,7 @@ Each form below lists where it is opened, its field components, its paper view a
 
 ### GR-06: General Requisition and Activity Support Request
 
-- **Where:** Standalone. Sidebar **Requests (GR-06)**: `/requests` and `/requests/new` ([StandaloneList.tsx](../src/pages/StandaloneList.tsx), [StandaloneNew.tsx](../src/pages/StandaloneNew.tsx)).
+- **Where:** Standalone. Sidebar **Requests (GR-06)**: `/requests` and `/requests/new` ([StandaloneList.tsx](../src/pages/documents/StandaloneList.tsx), [StandaloneNew.tsx](../src/pages/documents/StandaloneNew.tsx)).
 - **Field components:** [BudgetLineRefField](../src/features/forms/fields/BudgetLineRefField.tsx), [CheckboxGroupField](../src/features/forms/fields/CheckboxGroupField.tsx), [ComputedField](../src/features/forms/fields/ComputedField.tsx), [DateField](../src/features/forms/fields/DateField.tsx), [FileField](../src/features/forms/fields/FileField.tsx), [MoneyField](../src/features/forms/fields/MoneyField.tsx), [NumberField](../src/features/forms/fields/NumberField.tsx), [RadioField](../src/features/forms/fields/RadioField.tsx), [TableField](../src/features/forms/fields/TableField.tsx), [TextField](../src/features/forms/fields/TextField.tsx), [TextareaField](../src/features/forms/fields/TextareaField.tsx), [TimeField](../src/features/forms/fields/TimeField.tsx)
 - **Paper view:** [PaperBlocks](../src/features/paper/PaperBlocks.tsx) with the boxed header + [SignOff](../src/features/paper/SignOff.tsx)
 - **Signers, in order:** Requested / Prepared by (`requesting_staff`) → Accountant — Budget & Control Check (`accountant`) → Manager of Department — Activity Reviewer (`director_dept`) → PI — Final Authorization (`pi`) → Processed By (`accountant`)
@@ -300,21 +300,17 @@ Each form below lists where it is opened, its field components, its paper view a
 ### TC-10: Travel Clearance
 
 - **Where:** Standalone. Sidebar **Travel clearance (TC-10)**: `/travel` and `/travel/new`.
-- **Field components:** [BudgetLineRefField](../src/features/forms/fields/BudgetLineRefField.tsx), [CheckboxGroupField](../src/features/forms/fields/CheckboxGroupField.tsx), [ComputedField](../src/features/forms/fields/ComputedField.tsx), [DateField](../src/features/forms/fields/DateField.tsx), [MoneyField](../src/features/forms/fields/MoneyField.tsx), [NumberField](../src/features/forms/fields/NumberField.tsx), [RadioField](../src/features/forms/fields/RadioField.tsx), [TextField](../src/features/forms/fields/TextField.tsx), [TextareaField](../src/features/forms/fields/TextareaField.tsx), [UserRefField](../src/features/forms/fields/UserRefField.tsx)
-- **Paper view:** [PaperBlocks](../src/features/paper/PaperBlocks.tsx) with the centred *title* header + [SignOff](../src/features/paper/SignOff.tsx)
-- **Signers, in order:** Traveller (requested by) (`requesting_staff`) → Supervisor who proposed the mission (`director_dept`) → Costs entered by (Administrator) (`admin`) → Funding checked by (Accountant) (`accountant`) → Approved By (`pi`)
+- **Field components:** [TravellersField](../src/features/forms/fields/TravellersField.tsx), [ProgramRefField](../src/features/forms/fields/ProgramRefField.tsx), [BudgetLineRefField](../src/features/forms/fields/BudgetLineRefField.tsx), [CheckboxGroupField](../src/features/forms/fields/CheckboxGroupField.tsx), [ComputedField](../src/features/forms/fields/ComputedField.tsx), [DateField](../src/features/forms/fields/DateField.tsx), [MoneyField](../src/features/forms/fields/MoneyField.tsx), [NumberField](../src/features/forms/fields/NumberField.tsx), [RadioField](../src/features/forms/fields/RadioField.tsx), [TextField](../src/features/forms/fields/TextField.tsx), [TextareaField](../src/features/forms/fields/TextareaField.tsx), [UserRefField](../src/features/forms/fields/UserRefField.tsx)
+- **Paper view:** [PaperBlocks](../src/features/paper/PaperBlocks.tsx) with the centred *title* header
+- **Signers:** Requested & approved by (the creator) only. The clearance is complete at submit. One request for several travellers issues one clearance per traveller; each traveller is e-mailed their signed PDF.
 
 | Section | Field | Component |
 |---|---|---|
-| Traveller | Traveller | RadioField |
-|  | Issued to Mr/Mrs/Ms | UserRefField *(conditional)* |
-|  | Issued to Mr/Mrs/Ms (full name) | TextField *(conditional)* |
-|  | ID type | RadioField |
-|  | ID | TextField |
-|  | Account number | TextField |
-|  | Function | TextField |
-| Mission | 5. Program | TextField |
-|  | 6. Funding (budget line) | BudgetLineRefField |
+| Travellers | Travellers (type, staff member or name + e-mail, ID type, ID, account number, bank name, title / function; saved details filled in) | TravellersField |
+| Mission | 5. Program | ProgramRefField |
+|  | 6. Funding (Internal / External) | RadioField |
+|  | Budget line *(internal)* | BudgetLineRefField |
+|  | Funded by *(external)* | TextField |
 |  | 7. Expected results | TextareaField |
 |  | 8. Purpose of the mission | TextareaField |
 |  | 9. Supervisor who proposed the mission | UserRefField |
@@ -325,11 +321,11 @@ Each form below lists where it is opened, its field components, its paper view a
 |  | 13. Duration (days) | NumberField |
 |  | 14. Means of transport | CheckboxGroupField |
 |  | Issued at | TextField |
-| Mission Costs | 15. Mission allowance per day | MoneyField *(filled at signer `admin_costs`)* |
-|  | 16. Accommodation & incidental per day | MoneyField *(filled at signer `admin_costs`)* |
-|  | Transport cost (whole mission) | MoneyField *(filled at signer `admin_costs`)* |
-|  | Transport details | TextField *(filled at signer `admin_costs`)* |
-|  | 17. Total amount | ComputedField *(filled at signer `admin_costs`)* |
+| Mission Costs *(internal funding only)* | 15. Mission allowance/Incidental per day | MoneyField |
+|  | 16. Accommodation per day | MoneyField |
+|  | Transport cost (whole mission; printed under 14) | MoneyField |
+|  | Transport details | TextField |
+|  | 17. Total amount | ComputedField |
 | Visa of Hosting Institution | Authorized Name, Signature & Stamp | TextareaField |
 |  | Arrival date | TextField |
 |  | Departure date | TextField |
@@ -342,26 +338,26 @@ These are ordinary React pages, not templates, so you can change their fields an
 
 | Screen | Route | File | Components |
 |---|---|---|---|
-| Sign in (and the 2FA code) | `/login` | [Login.tsx](../src/pages/Login.tsx) | PublicLayout, Card, Field, Input, PasswordInput, Button, Alert |
-| Set password from an invite or reset email | `/accept-invite` | [AcceptInvite.tsx](../src/pages/AcceptInvite.tsx) | PublicLayout, Card, Field, PasswordInput, Button, Alert |
-| Supplier signing (external) | `/sign/:token` | [ExternalSign.tsx](../src/pages/ExternalSign.tsx) | PublicLayout, PaperForm, SigningPanel, Alert, Button, Icon |
-| Verify a signed document (QR code) | `/verify/:documentId` | [Verify.tsx](../src/pages/Verify.tsx) | PublicLayout, Badge |
-| New procurement case | `/cases/new` | [NewCase.tsx](../src/pages/NewCase.tsx) | PageHeader, Card, Field, Input, Select, Button, Alert |
-| Case filters | `/cases` | [CasesList.tsx](../src/pages/CasesList.tsx) | PageHeader, Field, Input, Select, DataTable, StatusBadge |
-| Case page, add the next document | `/cases/:id` | [CaseDetail.tsx](../src/pages/CaseDetail.tsx) | PageHeader, [Stepper](../src/features/cases/Stepper.tsx), Card, StatusBadge, AuditTable, ReasonModal |
+| Sign in (and the 2FA code) | `/login` | [Login.tsx](../src/pages/auth/Login.tsx) | PublicLayout, Card, Field, Input, PasswordInput, Button, Alert |
+| Set password from an invite or reset email | `/accept-invite` | [AcceptInvite.tsx](../src/pages/auth/AcceptInvite.tsx) | PublicLayout, Card, Field, PasswordInput, Button, Alert |
+| Supplier signing (external) | `/sign/:token` | [ExternalSign.tsx](../src/pages/public/ExternalSign.tsx) | PublicLayout, PaperForm, SigningPanel, Alert, Button, Icon |
+| Verify a signed document (QR code) | `/verify/:documentId` | [Verify.tsx](../src/pages/public/Verify.tsx) | PublicLayout, Badge |
+| New procurement case | `/cases/new` | [NewCase.tsx](../src/pages/cases/NewCase.tsx) | PageHeader, Card, Field, Input, Select, Button, Alert |
+| Case filters | `/cases` | [CasesList.tsx](../src/pages/cases/CasesList.tsx) | PageHeader, Field, Input, Select, DataTable, StatusBadge |
+| Case page, add the next document | `/cases/:id` | [CaseDetail.tsx](../src/pages/cases/CaseDetail.tsx) | PageHeader, [Stepper](../src/features/cases/Stepper.tsx), Card, StatusBadge, AuditTable, ReasonModal |
 | Record delivery (before PA-04) | on the case page | [DeliveryForm.tsx](../src/features/cases/DeliveryForm.tsx) | Field, Input, Button, Alert |
 | Return / decline / cancel reason | modal | [ReasonModal.tsx](../src/features/cases/ReasonModal.tsx) | Modal, Field, Textarea, Button, Alert |
-| Start a GR-06 / IM-08 / TC-10 | `/requests/new`, `/memos/new`, `/travel/new` | [StandaloneNew.tsx](../src/pages/StandaloneNew.tsx) | PageHeader, Card, Button, Alert (creates the draft, then opens DocumentPage) |
+| Start a GR-06 / IM-08 / TC-10 | `/requests/new`, `/memos/new`, `/travel/new` | [StandaloneNew.tsx](../src/pages/documents/StandaloneNew.tsx) | PageHeader, Card, Button, Alert (creates the draft, then opens DocumentPage) |
 | Sign a slot | Signatures column of DocumentPage, and ExternalSign | [SigningPanel.tsx](../src/features/signing/SigningPanel.tsx) | Card, Modal, Field, Input, Textarea, Button, Alert, [SignatureInput](../src/features/signing/SignatureInput.tsx) |
 | Signature input (saved / draw / type / upload) | inside SigningPanel and Profile | [SignatureInput.tsx](../src/features/signing/SignatureInput.tsx) | Tabs, Field, Input, FileDropzone, [SignaturePad](../src/features/signing/SignaturePad.tsx), SavedSignatureImage |
 | Reassign signer | Signatures column of DocumentPage | [AssignDelegate.tsx](../src/features/signing/AssignDelegate.tsx) | Select, Button |
-| Profile: password, 2FA, saved signature | `/profile` | [Profile.tsx](../src/pages/Profile.tsx) | PageHeader, Card, Field, Input, PasswordInput, Button, Alert, [MySignature](../src/features/signing/MySignature.tsx) |
-| Audit filters | `/audit` | [Audit.tsx](../src/pages/Audit.tsx) | PageHeader, Field, Input, Button, AuditTable |
+| Profile: password, 2FA, saved signature | `/profile` | [Profile.tsx](../src/pages/account/Profile.tsx) | PageHeader, Card, Field, Input, PasswordInput, Button, Alert, [MySignature](../src/features/signing/MySignature.tsx) |
+| Audit filters | `/audit` | [Audit.tsx](../src/pages/reports/Audit.tsx) | PageHeader, Field, Input, Button, AuditTable |
 | Admin: invite / edit user | `/admin/users` | [UsersAdmin.tsx](../src/pages/admin/UsersAdmin.tsx) | DataTable, Modal, Field, Input, Select, Badge, Button, Alert |
 | Admin: departments, budget lines, suppliers | `/admin/departments`, `/admin/budget-lines`, `/admin/suppliers` | [LookupAdmin.tsx](../src/pages/admin/LookupAdmin.tsx) | DataTable, Modal, Field, Input, Select, Button, Alert |
 | Admin: templates (read-only list) | `/admin/templates` | [TemplatesAdmin.tsx](../src/pages/admin/TemplatesAdmin.tsx) | DataTable |
 
-All primitives live in [src/ui/](../src/ui/) and are exported from [src/ui/index.ts](../src/ui/index.ts). The app frame is [AppShell](../src/layout/AppShell.tsx) (sidebar entries in [nav.ts](../src/layout/nav.ts)). Public pages use [PublicLayout](../src/layout/PublicLayout.tsx).
+All primitives live in [src/components/ui/](../src/components/ui/) and are exported from [src/components/ui/index.ts](../src/components/ui/index.ts). The app frame is [AppShell](../src/components/layout/AppShell.tsx) (sidebar entries in [nav.ts](../src/components/layout/nav.ts)). Public pages use [PublicLayout](../src/components/layout/PublicLayout.tsx).
 
 ## Keeping this document up to date
 

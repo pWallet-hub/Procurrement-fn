@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ApiError } from '../../api/client';
-import { documentsApi } from '../../api/documents';
-import type { Doc, Template } from '../../api/types';
+import { ApiError } from '@/api/client';
+import { documentsApi } from '@/api/documents';
+import type { Doc, Template } from '@/api/types';
 import { mergeServerComputed } from './computed';
 import { rootKey } from './paths';
 import type { Errors } from './types';

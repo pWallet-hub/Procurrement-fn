@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { documentsApi } from '../../api/documents';
-import { lookupsApi } from '../../api/lookups';
-import type { Doc } from '../../api/types';
-import { Button } from '../../ui/Button';
-import { Select } from '../../ui/Input';
-import { useToast } from '../../ui/Toast';
+import { documentsApi } from '@/api/documents';
+import { lookupsApi } from '@/api/lookups';
+import type { Doc } from '@/api/types';
+import { Button } from '@/components/ui/Button';
+import { Select } from '@/components/ui/Input';
+import { useToast } from '@/components/ui/Toast';
 
 /** Compact 'Reassign signer' section (document.can.assign): sets a delegate on an open slot, e.g. QE-03 reviewers. */
 export function AssignDelegate({ doc, onDone }: { doc: Doc; onDone: () => void }) {

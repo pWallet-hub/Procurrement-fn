@@ -1,5 +1,5 @@
-import { Field } from '../../../ui/Field';
-import type { FieldProps } from '../types';
+import { Field } from '@/components/ui/Field';
+import type { FieldProps } from '@/features/forms/types';
 
 /** Stored as boolean; null until the user picks. */
 export function YesNoField({ field, id, value, onChange, error, readOnly, required, inline }: FieldProps) {

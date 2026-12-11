@@ -1,4 +1,4 @@
-import type { FieldDef, Template } from '../../api/types';
+import type { FieldDef, Template } from '@/api/types';
 
 /** Human readable description of an error path like `items[0].qty` -> `Items, row 1, Qty`. */
 export function describePath(template: Template, path: string): string {

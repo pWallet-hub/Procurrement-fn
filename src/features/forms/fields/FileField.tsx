@@ -1,12 +1,12 @@
 import { useState } from 'react';
-import { attachmentsApi } from '../../../api/attachments';
-import { errorMessage } from '../../../api/client';
-import { Button } from '../../../ui/Button';
-import { FileDropzone } from '../../../ui/FileDropzone';
-import { Field } from '../../../ui/Field';
-import { downloadBlob } from '../../../lib/download';
-import { useFormContext } from '../FormContext';
-import type { FieldProps } from '../types';
+import { attachmentsApi } from '@/api/attachments';
+import { errorMessage } from '@/api/client';
+import { Button } from '@/components/ui/Button';
+import { FileDropzone } from '@/components/ui/FileDropzone';
+import { Field } from '@/components/ui/Field';
+import { downloadBlob } from '@/lib/download';
+import { useFormContext } from '@/features/forms/FormContext';
+import type { FieldProps } from '@/features/forms/types';
 
 /** Uploads via POST /attachments and stores the attachment id (uuid) in the document. */
 export function FileField({ field, id, value, onChange, error, readOnly, required, inline }: FieldProps) {

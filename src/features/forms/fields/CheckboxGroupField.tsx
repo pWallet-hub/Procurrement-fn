@@ -1,6 +1,6 @@
-import { Field } from '../../../ui/Field';
-import { Input } from '../../../ui/Input';
-import type { FieldProps } from '../types';
+import { Field } from '@/components/ui/Field';
+import { Input } from '@/components/ui/Input';
+import type { FieldProps } from '@/features/forms/types';
 
 const OTHER = 'other';
 

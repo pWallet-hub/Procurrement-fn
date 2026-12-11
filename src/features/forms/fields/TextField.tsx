@@ -1,7 +1,7 @@
-import { Field, fieldAria } from '../../../ui/Field';
-import { Input } from '../../../ui/Input';
-import type { FieldProps } from '../types';
-import { acceptWithinWordLimit, getFieldWordLimit } from '../wordLimit';
+import { Field, fieldAria } from '@/components/ui/Field';
+import { Input } from '@/components/ui/Input';
+import type { FieldProps } from '@/features/forms/types';
+import { acceptWithinWordLimit, getFieldWordLimit } from '@/features/forms/wordLimit';
 
 /** type "text" (also the fallback for unknown field types). */
 export function TextField({ field, container, rootData, id, value, onChange, error, readOnly, required, inline }: FieldProps) {

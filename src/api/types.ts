@@ -1,5 +1,5 @@
 // Types mirroring docs/API-CONTRACT.md. Keep in sync with the contract.
-import type { PaperBlock } from '../features/paper/layoutCore';
+import type { PaperBlock } from '@/features/paper/layoutCore';
 
 export const ROLES = [
   'requesting_staff',
@@ -60,6 +60,40 @@ export interface Session extends TokenPair {
 export type LoginResponse = Session | { requires_totp: true; challenge_token: string };
 
 // ---- lookups ----
+export interface Program {
+  id: string;
+  name: string;
+  active?: boolean;
+}
+
+/** A person who can travel: a staff member (details when saved) or a saved external traveller. */
+export interface TravellerOption {
+  traveller_type: 'internal_afs_staff' | 'external';
+  staff: string | null;
+  name: string;
+  id_type: string | null;
+  id_number: string | null;
+  account_number: string | null;
+  bank_name: string | null;
+  function: string | null;
+  /** where the signed clearance is e-mailed (staff: their account e-mail) */
+  email: string | null;
+}
+
+export interface TravellerProfile {
+  id: string;
+  user_id: string | null;
+  full_name: string;
+  traveller_type: 'internal_afs_staff' | 'external';
+  id_type: string | null;
+  id_number: string | null;
+  account_number: string | null;
+  bank_name: string | null;
+  function: string | null;
+  email: string | null;
+  active: boolean;
+}
+
 export interface LookupUser {
   id: string;
   full_name: string;
@@ -119,6 +153,7 @@ export type FieldType =
   | 'user_ref'
   | 'supplier_ref'
   | 'budget_line_ref'
+  | 'program_ref'
   | 'computed'
   | 'case_ref';
 
@@ -155,6 +190,8 @@ export interface FieldDef {
   format?: 'money';
   /** how to fill the field correctly (the server also sends hints with validation errors) */
   hint?: string;
+  /** table drawn by a dedicated editor (`travellers`: TC-10 traveller picker with saved details) */
+  widget?: 'travellers';
 }
 
 export interface Section {
@@ -163,6 +200,8 @@ export interface Section {
   description?: string;
   fields: FieldDef[];
   visible_if?: Condition;
+  /** kept in the data and printed, not shown in the editor (values the server derives) */
+  hidden?: boolean;
 }
 
 export interface SlotDef {
@@ -172,7 +211,8 @@ export interface SlotDef {
   seq: number;
   group?: string;
   declaration: string;
-  assign?: 'creator' | 'case_requester' | `field:${string}`;
+  /** `requester:<field>`: signed by the person picked in that user field (the requester), or the creator when it is empty */
+  assign?: 'creator' | 'case_requester' | `field:${string}` | `requester:${string}`;
   /** holders of this slot's role may fill its fill_at fields already in the draft (TC-10 costs by an administrator) */
   draft_fill?: boolean;
 }
@@ -341,6 +381,10 @@ export interface Doc {
   can: DocumentCan;
   returned_reason?: string | null;
   pdf_available: boolean;
+  /** boxes this user would sign but may not: they requested the document (an approver must be someone else) */
+  requester_blocked?: string[];
+  /** submit of a travel clearance for several travellers: one clearance per traveller (this one first) */
+  issued_documents?: string[];
   /** drafts only: problems in what was entered, what is still missing before submit, and how to fix each (by field path) */
   validation?: DraftValidation;
 }
@@ -418,8 +462,9 @@ export interface AuditEvent {
   at: string;
   actor: Ref2 | null;
   action: string;
-  object_type: string;
-  object_id: string;
+  /** null for system-wide entries (e.g. an administrator verifying the audit trail) */
+  object_type: string | null;
+  object_id: string | null;
   case_id: string | null;
   detail: unknown;
 }

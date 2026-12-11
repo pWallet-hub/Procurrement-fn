@@ -1,8 +1,8 @@
-import type { DocumentSlot } from '../../api/types';
-import { formatDateTime } from '../../lib/format';
+import type { DocumentSlot } from '@/api/types';
+import { formatDateTime } from '@/lib/format';
 import { SignatureImage } from './SignatureImage';
-import { cx } from '../../ui/cx';
-import { StatusBadge, humanize } from '../../ui/StatusBadge';
+import { cx } from '@/components/ui/cx';
+import { StatusBadge, humanize } from '@/components/ui/StatusBadge';
 
 /** Signature chain: one entry per slot, ordered by seq, with status and signer. className hooks: .slot-list .slot .slot--<status> */
 export function SlotList({ slots, documentId }: { slots: DocumentSlot[]; documentId: string }) {

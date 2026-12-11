@@ -1,15 +1,15 @@
 import { useRef, useState, type ReactNode } from 'react';
-import { describeError } from '../forms/problems';
-import { ApiError, errorMessage, newIdempotencyKey } from '../../api/client';
-import type { SignBody } from '../../api/types';
-import { Alert } from '../../ui/Alert';
-import { Button } from '../../ui/Button';
-import { Card } from '../../ui/Card';
-import { Field, fieldAria } from '../../ui/Field';
-import { Modal } from '../../ui/Modal';
-import { Input, Textarea } from '../../ui/Input';
-import { useAuth } from '../../auth/AuthContext';
-import { formatDate } from '../../lib/format';
+import { describeError } from '@/features/forms/problems';
+import { ApiError, errorMessage, newIdempotencyKey } from '@/api/client';
+import type { SignBody } from '@/api/types';
+import { Alert } from '@/components/ui/Alert';
+import { Button } from '@/components/ui/Button';
+import { Card } from '@/components/ui/Card';
+import { Field, fieldAria } from '@/components/ui/Field';
+import { Modal } from '@/components/ui/Modal';
+import { Input, Textarea } from '@/components/ui/Input';
+import { useAuth } from '@/auth/AuthContext';
+import { formatDate } from '@/lib/format';
 import { SignatureInput, type SignatureValue } from './SignatureInput';
 
 interface Props {

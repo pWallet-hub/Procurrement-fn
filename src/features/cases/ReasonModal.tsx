@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import { errorMessage } from '../../api/client';
-import { Alert } from '../../ui/Alert';
-import { Button } from '../../ui/Button';
-import { Field, fieldAria } from '../../ui/Field';
-import { Textarea } from '../../ui/Input';
-import { Modal } from '../../ui/Modal';
+import { errorMessage } from '@/api/client';
+import { Alert } from '@/components/ui/Alert';
+import { Button } from '@/components/ui/Button';
+import { Field, fieldAria } from '@/components/ui/Field';
+import { Textarea } from '@/components/ui/Input';
+import { Modal } from '@/components/ui/Modal';
 
 /** Generic "enter a reason, then confirm" dialog (cancel case, advance arrangement, edit request, cancel doc). */
 export function ReasonModal({

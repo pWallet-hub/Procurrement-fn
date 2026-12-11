@@ -1,0 +1,111 @@
+/*
+ * Paper form view: documents drawn like the printed AfS-Rwanda forms (features/paper).
+ * The paper is always light, also in dark mode (it is a sheet of paper). Restyle via the --paper-* tokens.
+ */
+.paper {
+  --paper-bg: #ffffff;
+  --paper-ink: #16181a;
+  --paper-muted: #5a6168;
+  --paper-line: #3a3f44;        /* table borders */
+  --paper-label-bg: #f1f2f3;    /* shaded label cells */
+  --paper-head-bg: #EEF5FA;     /* light blue header rows */
+  --paper-section: #3d6b9a;     /* blue-grey section headings */
+  --paper-note-bg: #fff6d6;
+  --paper-font: Calibri, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  --paper-size: 0.8125rem;
+
+  background: var(--paper-bg);
+  color: var(--paper-ink);
+  font-family: var(--paper-font);
+  font-size: var(--paper-size);
+  line-height: 1.4;
+  max-width: 21cm;
+  margin: 0 auto;
+  padding: 0.82cm 1.08cm 0.8cm;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-1);
+  overflow-wrap: anywhere;
+}
+.paper table { border-collapse: collapse; width: 100%; }
+.paper th, .paper td { text-align: left; vertical-align: top; }
+
+.paper__logo { display: block; width: min(8.8cm, 60%); height: auto; margin: 0 auto 0.2cm; }
+.paper__intro { margin: 0.18cm 0 0.08cm; font-size: var(--paper-size); }
+.paper__notes { margin: 0.25cm 0 0; font-style: italic; font-size: 0.75rem; }
+.paper__footer { margin-top: 0.9cm; text-align: center; color: var(--paper-muted); font-size: 0.7rem; }
+
+/* header box (two rows with different column splits, like the printed form) */
+.pf-header { margin-bottom: 0.05cm; color: #000; font-family: Arial, Helvetica, 'Liberation Sans', sans-serif; }
+.pf-header__row { display: flex; align-items: stretch; }
+.pf-header__row + .pf-header__row { margin-top: -1px; }
+.pf-header__row > div { border: 1px solid #000; padding: 0.04cm 0.18cm; min-width: 0; }
+.pf-header__row > div + div { margin-left: -1px; }
+.pf-header__row--top > :first-child { flex: 0 0 52.5%; }
+.pf-header__row--bottom > :first-child { flex: 0 0 58%; }
+.pf-header__row--top > :last-child,
+.pf-header__row--bottom > :last-child { flex: 1 1 0; }
+
+/* left column: thin border, bold black text on ONE line (org keeps its own case, title is capitals) */
+.pf-header__org,
+.pf-header__title { font-weight: 700; color: #000; display: flex; align-items: center; white-space: nowrap; }
+.pf-header__org { font-size: 1.05em; line-height: 1.15; text-transform: none; }
+.pf-header__title { font-size: 1.05em; line-height: 1.15; text-transform: uppercase; padding-top: 0.07cm !important; padding-bottom: 0.07cm !important; }
+
+.pf-header__meta { font-size: 0.79em; font-weight: 400; display: flex; flex-direction: column; justify-content: flex-end; }
+.pf-header__meta--form { font-size: 0.88em; font-weight: 700; align-items: center; justify-content: center; text-align: center; }
+.pf-header__meta--eff { align-items: flex-start; padding-top: 0.08cm !important; padding-bottom: 0.04cm !important; padding-left: 0.25cm !important; }
+
+.pf-header .pf-header__row--top > div { background: #d9eaf7 !important; }
+.pf-header .pf-header__row--bottom > div { background: #eef5fa !important; }
+
+.pf-header .pf-date .pf-blank { margin: 0; min-width: 3.6em; height: 1em; border-bottom: 1px solid #000; }
+.pf-header .pf-date .pf-blank--eff-year { min-width: 5.6em; }
+
+/* section headings */
+.pf-section { margin-top: 0.1cm; }
+.pf-section__title { font-size: 0.95rem; font-weight: 700; color: var(--paper-section); margin: 0 0 0.07cm; }
+
+/* label / value table */
+.pf-kv { margin-bottom: -1px; }
+.pf-kv th, .pf-kv td { border: 1px solid var(--paper-line); padding: 0.1cm 0.2cm; }
+.pf-kv__label { width: 31%; background: var(--paper-label-bg); font-weight: 700; }
+.pf-kv__value { min-height: 0.7cm; }
+
+/* item tables */
+.pf-table-wrap { margin: 0 0 0.12cm; overflow-x: auto; }
+.pf-table__caption { font-weight: 700; margin: 0.12cm 0 0.05cm; }
+.pf-table th, .pf-table td { border: 1px solid var(--paper-line); padding: 0.09cm 0.15cm; }
+.pf-table thead th { background: var(--paper-head-bg); font-weight: 700; font-size: 0.75rem; overflow-wrap: normal; word-break: normal; }
+.pf-table tbody td { height: 0.75cm; }
+.pf-table__num { width: 1.1cm; text-align: center !important; }
+.pf-table__right { text-align: right !important; white-space: nowrap; }
+
+/* values */
+.pf-blank { display: inline-block; min-width: 4.5em; border-bottom: 1px solid var(--paper-muted); height: 1em; vertical-align: baseline; }
+.pf-blank--wide { display: block; width: 100%; height: 1.4em; }
+.pf-date .pf-blank { min-width: 1.8em; margin: 0 0.15em; }
+.pf-multiline { white-space: pre-wrap; }
+.pf-checks { display: flex; flex-wrap: wrap; gap: 0.1cm 0.5cm; }
+.pf-checks--compact { gap: 0.05cm 0.25cm; }
+.pf-check { display: inline-flex; align-items: center; gap: 0.15cm; }
+.pf-box { display: inline-block; flex: none; width: 0.9em; height: 0.9em; border: 1.2px solid var(--paper-ink); position: relative; background: #fff; }
+.pf-box--on::before, .pf-box--on::after { content: ''; position: absolute; left: 50%; top: 50%; width: 120%; height: 1.5px; background: var(--paper-ink); }
+.pf-box--on::before { transform: translate(-50%, -50%) rotate(45deg); }
+.pf-box--on::after { transform: translate(-50%, -50%) rotate(-45deg); }
+
+/* sign-off grid */
+.pf-sign { display: grid; grid-template-columns: repeat(var(--pf-cols, 3), minmax(0, 1fr)); border-top: 1px solid var(--paper-line); border-left: 1px solid var(--paper-line); }
+.pf-sign__cell { display: flex; flex-direction: column; min-width: 0; border-right: 1px solid var(--paper-line); border-bottom: 1px solid var(--paper-line); break-inside: avoid; }
+.pf-sign__head { display: flex; align-items: center; justify-content: center; text-align: center; text-transform: uppercase; background: #dce9f5; font-weight: 700; padding: 0.08cm 0.2cm; font-size: 0.75rem; border-bottom: 1px solid var(--paper-line); min-height: 3.7em; }
+.pf-sign__body { flex: 1; padding: 0.12cm 0.2cm 0.15cm; display: flex; flex-direction: column; gap: 0.12cm; }
+.pf-sign__line { display: flex; align-items: flex-end; gap: 0.15cm; min-height: 0.7cm; }
+.pf-sign__line--tall { min-height: 1.5cm; }
+.pf-sign__label { flex: none; }
+.pf-sign__val { flex: 1; border-bottom: 1px solid var(--paper-muted); min-height: 1.1em; min-width: 0; display: flex; align-items: flex-end; }
+.pf-sig-img { max-height: 1.6cm; max-width: 100%; display: block; background: transparent; }
+.pf-typed-sig { font-family: var(--font-signature); font-size: 1.2rem; line-height: 1.1; white-space: nowrap; }
+.pf-sign__status { font-style: italic; font-size: 0.72rem; color: var(--paper-muted); }
+.pf-sign__status--declined { color: #b42318; font-weight: 700; }
+.pf-sign__cell--open .pf-sign__head { background: #dce9f5; }
+

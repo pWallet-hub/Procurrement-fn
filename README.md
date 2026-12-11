@@ -51,21 +51,56 @@ Password `Passw0rd!dev` (no TOTP in dev): `admin@afs.local`, `staff@afs.local`, 
 
 ```
 src/
-  api/        typed fetch client (client.ts), types.ts (mirrors the contract), one module per resource
-  auth/       AuthProvider, useAuth, route guards (RequireAuth/RequireRole), hasRole()/can()
-  ui/         small primitives: Button Card Badge StatusBadge Field Input/Select/Textarea Table Modal
-              Spinner EmptyState Toast PageHeader Alert Tabs Icon FileDropzone - each with a documented className hook
-  features/
-    forms/    schema driven FormRenderer (editing), fields/ (one component per type), registry, autosave hook
-    paper/    PaperForm: read-only "printed form" view (PaperForm, ContractPaper, SignOff, Values, paperMeta)
-    signing/  SignaturePad, SignatureInput (saved/draw/type/upload), SigningPanel, SlotList, MySignature (profile card), SavedSignatureImage
-    cases/    Stepper, DeliveryForm, ReasonModal
-    documents/ PdfPreview, AuditTable
-  layout/     AppShell (sidebar + header), PublicLayout (login/supplier/verify frame), nav.ts (sidebar entries + icons)
-  pages/      one file per route (admin/ has the admin sub pages)
-  styles/     theme.css (tokens) base.css components.css layout.css forms.css paper.css (paper view + print)
-  lib/        format + download helpers
+  main.tsx              entry: providers (React Query, router, toasts, auth) + global stylesheets
+  App.tsx               every route of the app, in one place
+  api/                  typed fetch client (client.ts), types.ts (mirrors the API contract), one module per resource
+  auth/                 AuthProvider, useAuth, route guards (RequireAuth / RequireRole), hasRole() / can()
+  components/
+    ui/                 primitives: Button Card Badge StatusBadge Field Input/Select/Textarea Table Modal Spinner
+                        EmptyState Toast PageHeader Alert Tabs Icon FileDropzone PasswordInput (index.ts exports them)
+    layout/             AppShell (sidebar + header), PublicLayout (login / supplier / verify frame), nav.ts (sidebar entries)
+  features/             building blocks shared by several pages
+    forms/              schema-driven FormRenderer (editing), fields/ (one component per field type), registry, autosave hook
+    paper/              PaperForm: read-only "printed form" view (PaperBlocks, ContractPaper, SignOff, Values)
+    signing/            SignaturePad, SignatureInput (saved / draw / type / upload), SigningPanel, SlotList, MySignature
+    cases/              Stepper, DeliveryForm, ReasonModal
+    documents/          PdfPreview, AuditTable
+  pages/                one component per route, grouped by area
+    auth/               Login, AcceptInvite, SsoComplete
+    public/             ExternalSign (supplier signing link), Verify (QR check)
+    cases/              CasesList, NewCase, CaseDetail
+    documents/          DocumentPage (any form), StandaloneList / StandaloneNew (GR-06, IM-08, TC-10), Archive
+    account/            Profile, Notifications
+    reports/            Reports, Audit
+    admin/              admin area (users, lookups, templates, system health)
+    Dashboard.tsx  Help.tsx  NotFound.tsx
+  styles/               global stylesheets only: theme.css (design tokens), base, components, layout, forms,
+                        paper/ (paper view + print: index.css lists the files; forms/<code>.css = one form's look)
+  lib/                  format + download helpers
 ```
+
+Conventions:
+
+- **Imports:** `@/` is `src/` (`import { Button } from '@/components/ui/Button'`). Use `./` only for a file in the same
+  folder or below it; never `../`. The alias is set in `tsconfig.json` (`paths`) and `vite.config.ts` (`resolve.alias`).
+- **Styles:** app-wide rules and tokens live in `styles/`. A stylesheet that belongs to one component sits next to it,
+  with the component's name (`pages/documents/DocumentPage.css`, `features/forms/FormRenderer.css`), and is imported
+  by that component.
+- **New page:** add the component under the matching `pages/<area>/` folder, then its `<Route>` in `App.tsx` and, if it
+  needs a sidebar entry, `components/layout/nav.ts`.
+
+Where to look:
+
+| I want to change... | Open |
+| --- | --- |
+| a route or who may open it | `App.tsx` |
+| the sidebar | `components/layout/nav.ts`, `components/layout/AppShell.tsx` |
+| colours, fonts, spacing | `styles/theme.css` |
+| a button, card, table, modal... | `components/ui/` |
+| how a field type is edited | `features/forms/fields/` (registered in `features/forms/registry.ts`) |
+| how a form looks as paper / prints | `styles/paper/forms/<code>.css` for one form (e.g. `tc-10.css`), `styles/paper/` for all; `features/paper/` (the layout itself comes from the backend) |
+| the page that shows any form | `pages/documents/DocumentPage.tsx` |
+| an API call or its types | `api/<resource>.ts`, `api/types.ts` |
 
 ## How the form renderer works
 
@@ -88,7 +123,7 @@ from `required`/`required_if`, and renders each field through `FieldRenderer`, w
 ### Add a field type
 
 1. Create `src/features/forms/fields/MyField.tsx` exporting a component that takes `FieldProps`
-   (wrap the control in `<Field>` from `ui/Field` and spread `fieldAria(...)` on it).
+   (wrap the control in `<Field>` from `components/ui/Field` and spread `fieldAria(...)` on it).
 2. Register it in `src/features/forms/registry.ts` (`my_type: MyField`), or call `registerField('my_type', MyField)`.
 3. Add the type to `FieldType` in `src/api/types.ts` and, if it should span the full row, to `WIDE_TYPES`.
 
@@ -117,20 +152,23 @@ preview). The supplier signing page `/sign/:token` uses the same component.
   (section descriptions and field help, with `{advance_percent}` etc. substituted) in two columns, two signature blocks, letterhead footer.
 - The header "date" is the form's first date field unless `date_label` contains "Effective" (that is the form edition date and stays blank).
 
-**Print**: the *Print* button calls `window.print()`; `paper.css` (`@media print`, `@page` A4) hides the app chrome and avoids
+**Print**: the *Print* button calls `window.print()`; `styles/paper/print.css` (`@media print`, `@page` A4) hides the app chrome and avoids
 breaking rows. On phones label/value cells stack and wide tables scroll sideways inside their wrapper.
 
 ### Add or adjust a form layout
 
 1. Normally nothing in the frontend: change the template on the backend (sections/fields/`schema.paper`) and the paper view follows.
-2. To restyle, edit the `--paper-*` tokens at the top of `styles/paper.css` (label shading, header blue, section colour, font, size).
+2. To restyle every form, edit the `--paper-*` tokens at the top of `styles/paper/sheet.css` (label shading, header blue, section colour, font, size).
+   To restyle **one** form, edit (or add) `styles/paper/forms/<code>.css`: its rules start with `.paper[data-form="<code>"]`, so they
+   cannot change another form. Grids and cells named in the backend layout (`name: 'tc-mission'`) are reachable as
+   `[data-grid="tc-mission"]` / `[data-cell="..."]`; `forms/tc-10.css` lists its hooks and keeps its measurements in variables.
 3. To change how a field **type** prints, edit `Values.tsx` (`PaperValue`). To change the section structure (e.g. pair two short
    fields per row), edit `PaperSection` in `PaperForm.tsx`. To add a new layout, add a value to `PaperMeta.layout`, a component next
    to `ContractPaper.tsx` and branch on it at the top of `PaperForm`.
 
 ## Uploads, saved signature and dates
 
-- **`ui/FileDropzone.tsx`** is the one upload pattern: drag and drop (highlight on drag-over), click or Enter/Space to browse,
+- **`components/ui/FileDropzone.tsx`** is the one upload pattern: drag and drop (highlight on drag-over), click or Enter/Space to browse,
   optional paste of an image, client-side type/size checks with plain-language errors, file summary with preview and
   Replace/Remove. Used by the signature *Upload* tab, by `FileField` (attachments, incl. QC-02 quotation files; same
   `POST /attachments` call) and can be reused anywhere. Props: `accept`, `acceptLabel`, `maxBytes`, `onFile`, `current`, `onRemove`, `paste`.
@@ -152,15 +190,15 @@ For every form (PR-01 to TC-10, the contract and the hand-written pages) and the
 
 1. **`src/styles/theme.css`** - all colours, spacing, radius, fonts, control height, light-by-default theme
    (opt into dark mode with `<html data-theme="dark">`). Most of the app follows from this file.
-2. **`src/ui/` primitives + `styles/components.css`** - Button, Card, Badge/StatusBadge (status -> tone map in
+2. **`src/components/ui/` primitives + `styles/components.css`** - Button, Card, Badge/StatusBadge (status -> tone map in
    `StatusBadge.tsx`), Field/Input, Table, Modal (native `<dialog>`), Toast.
-3. **Layout** - `layout/AppShell.tsx`, `nav.ts`, `styles/layout.css` (sidebar collapses to a drawer with a menu button under 900px); public pages use `PublicLayout`. Brand colour `--color-primary` (AfS green), logo `public/logo.png` (transparent PNG; the sidebar crops its side lines with CSS).
+3. **Layout** - `components/layout/AppShell.tsx`, `nav.ts`, `styles/layout.css` (sidebar collapses to a drawer with a menu button under 900px); public pages use `PublicLayout`. Brand colour `--color-primary` (AfS green), logo `public/logo.png` (transparent PNG; the sidebar crops its side lines with CSS).
 4. **Case stepper** - `features/cases/Stepper.tsx` and the `.stepper` rules in `layout.css`.
 5. **Signature pad / signing panel** - `features/signing/*`, `.sig-*` and `.slot*` rules in `forms.css`.
-6. **Form look** - `styles/forms.css` (`.form-section`, `.table-field` which turns into cards on phones); **paper view** - `styles/paper.css`.
-7. **Dashboard** - `pages/Dashboard.tsx` (task list with *Review & sign*, open cases); `ui/Icon.tsx` is the icon set.
+6. **Form look** - `styles/forms.css` (`.form-section`, `.table-field` which turns into cards on phones); **paper view** - `styles/paper/` (one file per form under `forms/`).
+7. **Dashboard** - `pages/Dashboard.tsx` (task list with *Review & sign*, open cases); `components/ui/Icon.tsx` is the icon set.
 
-Keep semantic HTML and the label/`aria-describedby` wiring in `ui/Field.tsx` when restyling.
+Keep semantic HTML and the label/`aria-describedby` wiring in `components/ui/Field.tsx` when restyling.
 
 ## Contract notes (API-CONTRACT.md addendum is authoritative)
 

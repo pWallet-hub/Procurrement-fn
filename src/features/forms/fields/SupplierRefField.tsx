@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
-import { lookupsApi } from '../../../api/lookups';
-import type { FieldProps } from '../types';
+import { lookupsApi } from '@/api/lookups';
+import type { FieldProps } from '@/features/forms/types';
 import { RefSelect } from './RefSelect';
 
 export function SupplierRefField(props: FieldProps) {

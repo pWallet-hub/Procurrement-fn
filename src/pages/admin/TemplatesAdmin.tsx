@@ -1,8 +1,8 @@
 import { useQuery } from '@tanstack/react-query';
-import { adminApi } from '../../api/admin';
-import { ErrorState } from '../../ui/ErrorState';
-import { PageSpinner } from '../../ui/Spinner';
-import { DataTable } from '../../ui/Table';
+import { adminApi } from '@/api/admin';
+import { ErrorState } from '@/components/ui/ErrorState';
+import { PageSpinner } from '@/components/ui/Spinner';
+import { DataTable } from '@/components/ui/Table';
 
 export function TemplatesAdmin() {
   const q = useQuery({ queryKey: ['admin', 'templates'], queryFn: adminApi.templates });

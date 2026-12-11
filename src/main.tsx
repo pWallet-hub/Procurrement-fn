@@ -4,14 +4,14 @@ import { BrowserRouter } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { App } from './App';
 import { AuthProvider } from './auth/AuthProvider';
-import { ToastProvider } from './ui/Toast';
+import { ToastProvider } from './components/ui/Toast';
 import { ApiError } from './api/client';
 import './styles/theme.css';
 import './styles/base.css';
 import './styles/components.css';
 import './styles/layout.css';
 import './styles/forms.css';
-import './styles/paper.css';
+import './styles/paper/index.css';
 
 const queryClient = new QueryClient({
   defaultOptions: {

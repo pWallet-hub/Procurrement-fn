@@ -1,4 +1,4 @@
-import type { PaperMeta, Template } from '../../api/types';
+import type { PaperMeta, Template } from '@/api/types';
 
 export type ResolvedPaper = Required<Omit<PaperMeta, 'intro' | 'notes' | 'signoff_before' | 'header' | 'subtitle' | 'blocks'>> &
   Pick<PaperMeta, 'intro' | 'notes' | 'signoff_before' | 'subtitle' | 'blocks'> & { header: 'box' | 'title' };

@@ -1,6 +1,6 @@
-import { Field } from '../../../ui/Field';
-import { formatMoney, formatNumber } from '../../../lib/format';
-import type { FieldProps } from '../types';
+import { Field } from '@/components/ui/Field';
+import { formatMoney, formatNumber } from '@/lib/format';
+import type { FieldProps } from '@/features/forms/types';
 
 /** Display only; the server fills the value on each autosave. */
 export function ComputedField({ field, id, value, error, required, inline }: FieldProps) {

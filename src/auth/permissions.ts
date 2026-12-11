@@ -1,4 +1,4 @@
-import type { Role, User } from '../api/types';
+import type { Role, User } from '@/api/types';
 
 export function hasRole(user: User | null | undefined, ...roles: Array<Role | string>): boolean {
   return !!user && roles.some((r) => user.roles.includes(r));

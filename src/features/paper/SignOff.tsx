@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
-import type { DocumentSlot, Template } from '../../api/types';
-import { SignatureImage } from '../signing/SignatureImage';
-import { humanize } from '../../ui/StatusBadge';
-import { cx } from '../../ui/cx';
+import type { DocumentSlot, Template } from '@/api/types';
+import { SignatureImage } from '@/features/signing/SignatureImage';
+import { humanize } from '@/components/ui/StatusBadge';
+import { cx } from '@/components/ui/cx';
 import { paperDate } from './format';
 
 export interface SignOffSlot {

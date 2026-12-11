@@ -1,8 +1,8 @@
 import { useFormContext } from './FormContext';
 import { getFieldComponent, WIDE_TYPES } from './registry';
-import { cx } from '../../ui/cx';
+import { cx } from '@/components/ui/cx';
 import { isRequired, isServerFilled, isVisible } from './conditions';
-import type { FieldDef } from '../../api/types';
+import type { FieldDef } from '@/api/types';
 import type { Errors } from './types';
 import { withHint } from './problems';
 
@@ -24,7 +24,7 @@ export function FieldRenderer({ field, container, onChangeKey, pathPrefix = '', 
   const { idPrefix, fillAt, hints, draftFillSlots } = useFormContext();
   if (!isVisible(field, rootData)) return null;
 
-  const Component = getFieldComponent(field.type);
+  const Component = getFieldComponent(field.type, field.widget);
   const path = `${pathPrefix}${field.key}`;
   const other = container[`${field.key}_other`];
   const el = (
