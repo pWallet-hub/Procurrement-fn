@@ -8,7 +8,7 @@
 
 /* logo + intro line as in the reference */
 .paper--layout .paper__intro { margin: 0 0 0.04cm; }
-.paper--layout .paper__intro .pf-text { margin: 0; font-weight: 700; font-size: 0.68em; line-height: 1.25; color: #000; }
+.paper--layout .paper__intro .pf-text { margin: 0; font-weight: 700; font-size: calc(0.68em + 3px); line-height: 1.25; color: #000; }
 
 /* ===== Header: logo + two-row box (matches the supplied AfS-Rwanda form) =====
    Keep the logo fully visible at the top while the form sits slightly lower and stays within the printable sheet. */

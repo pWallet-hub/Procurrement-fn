@@ -96,9 +96,9 @@
 
 /* sign-off grid */
 .pf-sign { display: grid; grid-template-columns: repeat(var(--pf-cols, 3), minmax(0, 1fr)); border-top: 1px solid var(--paper-line); border-left: 1px solid var(--paper-line); }
-.pf-sign__cell { border-right: 1px solid var(--paper-line); border-bottom: 1px solid var(--paper-line); break-inside: avoid; }
-.pf-sign__head { background: var(--paper-head-bg); font-weight: 700; padding: 0.08cm 0.2cm; font-size: 0.75rem; border-bottom: 1px solid var(--paper-line); min-height: 3.7em; }
-.pf-sign__body { padding: 0.12cm 0.2cm 0.15cm; display: flex; flex-direction: column; gap: 0.12cm; }
+.pf-sign__cell { display: flex; flex-direction: column; min-width: 0; border-right: 1px solid var(--paper-line); border-bottom: 1px solid var(--paper-line); break-inside: avoid; }
+.pf-sign__head { display: flex; align-items: center; justify-content: center; text-align: center; text-transform: uppercase; background: #dce9f5; font-weight: 700; padding: 0.08cm 0.2cm; font-size: 0.75rem; border-bottom: 1px solid var(--paper-line); min-height: 3.7em; }
+.pf-sign__body { flex: 1; padding: 0.12cm 0.2cm 0.15cm; display: flex; flex-direction: column; gap: 0.12cm; }
 .pf-sign__line { display: flex; align-items: flex-end; gap: 0.15cm; min-height: 0.7cm; }
 .pf-sign__line--tall { min-height: 1.5cm; }
 .pf-sign__label { flex: none; }
@@ -107,5 +107,5 @@
 .pf-typed-sig { font-family: var(--font-signature); font-size: 1.2rem; line-height: 1.1; white-space: nowrap; }
 .pf-sign__status { font-style: italic; font-size: 0.72rem; color: var(--paper-muted); }
 .pf-sign__status--declined { color: #b42318; font-weight: 700; }
-.pf-sign__cell--open .pf-sign__head { background: #eaf0f6; }
+.pf-sign__cell--open .pf-sign__head { background: #dce9f5; }
 

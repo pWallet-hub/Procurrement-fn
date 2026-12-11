@@ -33,7 +33,7 @@
     box-shadow: none;
   }
 
-  /* optional: if the form ever runs onto a 2nd page, set --print-zoom: 0.96 (or 0.94) here. 1 = identical to screen */
+  /* usePrintFit sets --print-zoom before printing when the complete form needs to fit on one A4 page */
   .paper--layout {
     --pf-row-pad: 0.3rem; /* slightly shorter item rows so the form fits ONE page */
     --print-zoom: 1;

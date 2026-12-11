@@ -1,8 +1,9 @@
-import { Fragment, useMemo } from 'react';
+import { Fragment, useMemo, useRef } from 'react';
 import type { FieldDef, Section, Template, Doc } from '@/api/types';
 import { useAuth } from '@/auth/AuthContext';
 import { evalCondition, isVisible } from '@/features/forms/conditions';
 import { cx } from '@/components/ui/cx';
+import { usePrintFit } from '@/lib/usePrintFit';
 import { ContractPaper } from './ContractPaper';
 import { isEmpty, paperDate } from './format';
 import { resolvePaper, type ResolvedPaper } from './paperMeta';
@@ -30,6 +31,9 @@ export function PaperForm({ template, doc, data, className }: PaperFormProps) {
   const paper = useMemo(() => resolvePaper(template), [template]);
   const ctx: ValueCtx = { refs, container: data };
   const slots = useMemo(() => toSignOffSlots(doc.slots, template), [doc.slots, template]);
+  // before printing: if long typed text makes the sheet taller than one A4 page, scale it down to fit
+  const paperRef = useRef<HTMLElement>(null);
+  usePrintFit(paperRef);
 
   if (paper.layout === 'contract') {
     return (
@@ -53,7 +57,7 @@ export function PaperForm({ template, doc, data, className }: PaperFormProps) {
   // forms with a printed layout (template.schema.paper.blocks): drawn exactly like the reference form
   if (paper.blocks) {
     return (
-      <article className={cx('paper paper--layout', className)} aria-label={paper.title} data-form={doc.doc_type} lang="en">
+      <article ref={paperRef} className={cx('paper paper--layout', className)} aria-label={paper.title} data-form={doc.doc_type} lang="en">
         <img className="paper__logo" src="/logo.png" alt="Alliance for Science Rwanda" />
         {paper.header === 'title' ? (
           <header className="pf-title">

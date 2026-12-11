@@ -30,6 +30,7 @@ export function FieldRenderer({ field, container, onChangeKey, pathPrefix = '', 
   const el = (
     <Component
       field={field}
+      container={container}
       path={path}
       id={`${idPrefix}-${path.replace(/[^\w]/g, '-')}`}
       value={container[field.key]}
