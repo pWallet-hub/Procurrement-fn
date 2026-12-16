@@ -48,6 +48,8 @@ export function App() {
           <Route path="documents/:id" element={<DocumentPage />} />
           <Route path="requests" element={<StandaloneList docType="GR-06" title="Requests" noun="request" basePath="/requests" />} />
           <Route path="requests/new" element={<StandaloneNew docType="GR-06" title="New request (GR-06)" basePath="/requests" listLabel="requests" />} />
+          <Route path="expenses" element={<StandaloneList docType="SE-11" title="Staff expense claims" noun="claim" basePath="/expenses" />} />
+          <Route path="expenses/new" element={<StandaloneNew docType="SE-11" title="New staff expense claim (SE-11)" basePath="/expenses" listLabel="expense claims" />} />
           <Route path="memos" element={<StandaloneList docType="IM-08" title="Memos" noun="memo" basePath="/memos" />} />
           <Route path="memos/new" element={<StandaloneNew docType="IM-08" title="New memo (IM-08)" basePath="/memos" listLabel="memos" />} />
           <Route path="travel" element={<StandaloneList docType="TC-10" title="Travel clearances" noun="travel clearance" basePath="/travel" />} />

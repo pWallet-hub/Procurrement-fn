@@ -21,6 +21,7 @@ const KINDS = [
   { value: '', label: 'All', types: '' },
   { value: 'procurement', label: 'Procurement', types: 'PR-01,QC-02,MPV-03,QE-03,PO-09,CONTRACT,PA-04' },
   { value: 'requests', label: 'Requests (GR-06)', types: 'GR-06' },
+  { value: 'expenses', label: 'Staff expense claims (SE-11)', types: 'SE-11' },
   { value: 'memos', label: 'Memos (IM-08)', types: 'IM-08' },
   { value: 'travel', label: 'Travel (TC-10)', types: 'TC-10' },
 ];

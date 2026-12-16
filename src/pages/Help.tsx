@@ -27,6 +27,7 @@ const FORMS: Array<{ code: string; name: string; where: string }> = [
   { code: 'CONTRACT', name: 'Financial Contract (event management, communication materials and other supplies)', where: 'Purchase order stage (when required)' },
   { code: 'PA-04', name: 'Purchase / Service Payment Final Compliance Approval', where: 'Payment stage' },
   { code: 'GR-06', name: 'General Requisition and Activity Support Request', where: 'Requests, outside a case' },
+  { code: 'SE-11', name: 'Staff Expense Claim and Reimbursement', where: 'Staff expense claims, outside a case' },
   { code: 'IM-08', name: 'Internal Memorandum: Issue, Recommendation and Management Decision', where: 'Memos, outside a case' },
   { code: 'TC-10', name: 'Travel Clearance', where: 'Travel clearances, outside a case' },
 ];
@@ -97,7 +98,7 @@ export function Help() {
               <li><strong>Save your signature.</strong> In <Link to="/profile">My account</Link>, draw or upload it once; you then sign with one click.</li>
               <li><strong>Check My actions.</strong> <Link to="/">My actions</Link> lists everything waiting for you. Notifications (the bell) tell you when something changes.</li>
               {canCreate && <li><strong>Start a purchase.</strong> Use <strong>New › Procurement case</strong> in the top bar. It creates the case and its requisition (PR-01) for you to fill in.</li>}
-              <li><strong>Other documents.</strong> Requests (GR-06), memos (IM-08) and travel clearances (TC-10) are not part of a case; start them from <strong>New</strong> too.</li>
+              <li><strong>Other documents.</strong> Requests (GR-06), staff expense claims (SE-11), memos (IM-08) and travel clearances (TC-10) are not part of a case; start them from <strong>New</strong> too.</li>
             </ol>
           </section>
 

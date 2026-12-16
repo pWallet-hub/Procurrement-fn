@@ -47,6 +47,7 @@ export const NAV_GROUPS: NavGroup[] = [
     items: [
       { to: '/requests', label: 'Requests', code: 'GR-06', icon: FileText },
       { to: '/memos', label: 'Memos', code: 'IM-08', icon: SquarePen },
+      { to: '/expenses', label: 'Staff expense claims', code: 'SE-11', icon: FileText },
       { to: '/travel', label: 'Travel clearance', code: 'TC-10', icon: Plane },
     ],
   },
@@ -68,5 +69,6 @@ export const CREATE_ITEMS: Array<{ to: string; label: string; hint: string; icon
   { to: '/cases/new', label: 'Procurement case', hint: 'Starts a requisition (PR-01)', icon: FolderOpen, roles: CASE_CREATOR_ROLES },
   { to: '/requests/new', label: 'Request', hint: 'Form GR-06', icon: FileText },
   { to: '/memos/new', label: 'Memo', hint: 'Form IM-08', icon: SquarePen },
+  { to: '/expenses/new', label: 'Staff expense claim', hint: 'Form SE-11', icon: FileText },
   { to: '/travel/new', label: 'Travel clearance', hint: 'Form TC-10', icon: Plane },
 ];

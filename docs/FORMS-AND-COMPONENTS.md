@@ -6,7 +6,7 @@ Links are relative to this file (`Procurrement-fn/docs/`).
 
 ## How a business form gets on screen
 
-The ten AfS-Rwanda forms (PR-01 to TC-10, plus the contract) have **no page of their own**. Their fields, sections, signers and printed layout come from the API as a template (defined in the backend at `Procurrement-bn/src/templates/definitions/`). Every one of them opens at `/documents/:id` in [DocumentPage.tsx](../src/pages/documents/DocumentPage.tsx), which shows the template through these tabs:
+The AfS-Rwanda forms (PR-01 to TC-10, SE-11 staff expense claim, plus the contract) have **no page of their own**. Their fields, sections, signers and printed layout come from the API as a template (defined in the backend at `Procurrement-bn/src/templates/definitions/`). Every one of them opens at `/documents/:id` in [DocumentPage.tsx](../src/pages/documents/DocumentPage.tsx), which shows the template through these tabs:
 
 | Tab | Component | What it shows |
 |---|---|---|
@@ -40,7 +40,7 @@ What this means for UI work:
 | `time` | [TimeField](../src/features/forms/fields/TimeField.tsx) | Field, Input | |
 | `number` | [NumberField](../src/features/forms/fields/NumberField.tsx) | Field, Input | |
 | `money` | [MoneyField](../src/features/forms/fields/MoneyField.tsx) | Field, Input, Select | Amount plus a currency select. |
-| `select` | [SelectField](../src/features/forms/fields/SelectField.tsx) | Field, Select, Input | No form uses it at the moment. |
+| `select` | [SelectField](../src/features/forms/fields/SelectField.tsx) | Field, Select, Input | Used for expense categories in SE-11. |
 | `radio` | [RadioField](../src/features/forms/fields/RadioField.tsx) | Field, Input | Full width. Can have an "Other" text box. |
 | `checkbox_group` | [CheckboxGroupField](../src/features/forms/fields/CheckboxGroupField.tsx) | Field, Input | Full width. |
 | `yes_no` | [YesNoField](../src/features/forms/fields/YesNoField.tsx) | Field | |
@@ -56,25 +56,25 @@ What this means for UI work:
 
 ## Which field components each form uses
 
-| Component | PR-01 | QC-02 | MPV-03 | QE-03 | PO-09 | CONTRACT | PA-04 | GR-06 | IM-08 | TC-10 |
-|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| TextField | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| TextareaField | ✓ | ✓ | ✓ | ✓ |  |  | ✓ | ✓ | ✓ | ✓ |
-| DateField | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ | ✓ | ✓ | ✓ |
-| TimeField |  |  |  |  |  |  |  | ✓ |  |  |
-| NumberField | ✓ |  | ✓ |  | ✓ | ✓ |  | ✓ |  | ✓ |
-| MoneyField | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ |
-| SelectField *(not used by any form)* |  |  |  |  |  |  |  |  |  |  |
-| RadioField |  | ✓ | ✓ |  | ✓ |  | ✓ | ✓ | ✓ | ✓ |
-| CheckboxGroupField | ✓ | ✓ | ✓ | ✓ | ✓ |  |  | ✓ | ✓ | ✓ |
-| YesNoField |  |  | ✓ | ✓ |  |  | ✓ |  |  |  |
-| TableField | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ | ✓ |  |
-| FileField |  | ✓ | ✓ |  |  |  | ✓ | ✓ | ✓ |  |
-| UserRefField | ✓ |  | ✓ |  |  |  |  |  | ✓ | ✓ |
-| SupplierRefField |  | ✓ |  | ✓ |  | ✓ |  |  |  |  |
-| BudgetLineRefField | ✓ |  |  |  |  |  |  | ✓ |  | ✓ |
-| ComputedField | ✓ |  | ✓ |  | ✓ |  |  | ✓ |  | ✓ |
-| CaseRefField |  | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  |  |  |
+| Component | PR-01 | QC-02 | MPV-03 | QE-03 | PO-09 | CONTRACT | PA-04 | GR-06 | IM-08 | TC-10 | SE-11 |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| TextField | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| TextareaField | ✓ | ✓ | ✓ | ✓ |  |  | ✓ | ✓ | ✓ | ✓ | ✓ |
+| DateField | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ | ✓ | ✓ | ✓ | ✓ |
+| TimeField |  |  |  |  |  |  |  | ✓ |  |  |  |
+| NumberField | ✓ |  | ✓ |  | ✓ | ✓ |  | ✓ |  | ✓ |  |
+| MoneyField | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ | ✓ |
+| SelectField |  |  |  |  |  |  |  |  |  |  | ✓ |
+| RadioField |  | ✓ | ✓ |  | ✓ |  | ✓ | ✓ | ✓ | ✓ | ✓ |
+| CheckboxGroupField | ✓ | ✓ | ✓ | ✓ | ✓ |  |  | ✓ | ✓ | ✓ |  |
+| YesNoField |  |  | ✓ | ✓ |  |  | ✓ |  |  |  |  |
+| TableField | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ | ✓ |  | ✓ |
+| FileField |  | ✓ | ✓ |  |  |  | ✓ | ✓ | ✓ |  | ✓ |
+| UserRefField | ✓ |  | ✓ |  |  |  |  |  | ✓ | ✓ | ✓ |
+| SupplierRefField |  | ✓ |  | ✓ |  | ✓ |  |  |  |  |  |
+| BudgetLineRefField | ✓ |  |  |  |  |  |  | ✓ |  | ✓ | ✓ |
+| ComputedField | ✓ |  | ✓ |  | ✓ |  |  | ✓ |  | ✓ | ✓ |
+| CaseRefField |  | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  |  |  |  |
 
 ## Form by form
 
@@ -274,6 +274,13 @@ Each form below lists where it is opened, its field components, its paper view a
 |  | Transport Requested | CheckboxGroupField |
 | F. Finance / Administration Action | Funds Service Issued | CheckboxGroupField *(filled at signer `processed_by`)* |
 
+### SE-11: Staff Expense Claim and Reimbursement
+
+- **Where:** Standalone. Sidebar **Staff expense claims (SE-11)**: `/expenses` and `/expenses/new`.
+- **Fields:** Claimant, claim date, project/activity, budget line, justification, itemized expenses with dates, categories, amounts and receipt uploads; total claimed is calculated from the expense rows.
+- **Signers, in order:** Claimant (`requesting_staff`) → Accountant — Claim and Budget Review (`accountant`) → Manager of Department (`director_dept`) → PI (`pi`) → Finance — Reimbursement Processed (`accountant`).
+- **Finance processing:** The final signer records the payment date, method and reference.
+
 ### IM-08: Internal Memorandum: Issue, Recommendation and Management Decision
 
 - **Where:** Standalone. Sidebar **Memos (IM-08)**: `/memos` and `/memos/new`.
@@ -347,7 +354,7 @@ These are ordinary React pages, not templates, so you can change their fields an
 | Case page, add the next document | `/cases/:id` | [CaseDetail.tsx](../src/pages/cases/CaseDetail.tsx) | PageHeader, [Stepper](../src/features/cases/Stepper.tsx), Card, StatusBadge, AuditTable, ReasonModal |
 | Record delivery (before PA-04) | on the case page | [DeliveryForm.tsx](../src/features/cases/DeliveryForm.tsx) | Field, Input, Button, Alert |
 | Return / decline / cancel reason | modal | [ReasonModal.tsx](../src/features/cases/ReasonModal.tsx) | Modal, Field, Textarea, Button, Alert |
-| Start a GR-06 / IM-08 / TC-10 | `/requests/new`, `/memos/new`, `/travel/new` | [StandaloneNew.tsx](../src/pages/documents/StandaloneNew.tsx) | PageHeader, Card, Button, Alert (creates the draft, then opens DocumentPage) |
+| Start a GR-06 / SE-11 / IM-08 / TC-10 | `/requests/new`, `/expenses/new`, `/memos/new`, `/travel/new` | [StandaloneNew.tsx](../src/pages/documents/StandaloneNew.tsx) | PageHeader, Card, Button, Alert (creates the draft, then opens DocumentPage) |
 | Sign a slot | Signatures column of DocumentPage, and ExternalSign | [SigningPanel.tsx](../src/features/signing/SigningPanel.tsx) | Card, Modal, Field, Input, Textarea, Button, Alert, [SignatureInput](../src/features/signing/SignatureInput.tsx) |
 | Signature input (saved / draw / type / upload) | inside SigningPanel and Profile | [SignatureInput.tsx](../src/features/signing/SignatureInput.tsx) | Tabs, Field, Input, FileDropzone, [SignaturePad](../src/features/signing/SignaturePad.tsx), SavedSignatureImage |
 | Reassign signer | Signatures column of DocumentPage | [AssignDelegate.tsx](../src/features/signing/AssignDelegate.tsx) | Select, Button |

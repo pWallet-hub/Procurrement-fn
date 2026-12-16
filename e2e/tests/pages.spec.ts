@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { expectPageOk, signIn, watchForErrors } from './helpers';
 
-const STAFF_PAGES = ['/', '/cases', '/cases/new', '/requests', '/memos', '/travel', '/notifications', '/profile', '/help'];
+const STAFF_PAGES = ['/', '/cases', '/cases/new', '/requests', '/expenses', '/expenses/new', '/memos', '/travel', '/notifications', '/profile', '/help'];
 const ADMIN_PAGES = ['/reports', '/audit', '/admin/overview', '/admin/system', '/admin/users', '/admin/departments', '/admin/budget-lines', '/admin/suppliers', '/admin/templates'];
 
 // these walk through many pages in one test
@@ -41,8 +41,13 @@ test('the New menu offers the right documents and opens them', async ({ page }) 
   await signIn(page, 'staff');
   await page.locator('.create-menu > summary').click();
   const menu = page.locator('.create-menu__panel');
-  for (const item of ['Procurement case', 'Request', 'Memo', 'Travel clearance']) await expect(menu.getByText(item, { exact: true })).toBeVisible();
-  await menu.getByText('Memo', { exact: true }).click();
+  for (const item of ['Procurement case', 'Request', 'Staff expense claim', 'Memo', 'Travel clearance']) await expect(menu.getByText(item, { exact: true })).toBeVisible();
+  await menu.getByText('Staff expense claim', { exact: true }).click();
+  await expect(page).toHaveURL(/\/expenses\/new/);
+  await page.keyboard.press('Escape');
+  await page.locator('.create-menu > summary').click();
+  const refreshedMenu = page.locator('.create-menu__panel');
+  await refreshedMenu.getByText('Memo', { exact: true }).click();
   await expect(page).toHaveURL(/\/memos\/new/);
   await page.keyboard.press('Escape');
 });

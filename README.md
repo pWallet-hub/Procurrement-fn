@@ -69,7 +69,7 @@ src/
     auth/               Login, AcceptInvite, SsoComplete
     public/             ExternalSign (supplier signing link), Verify (QR check)
     cases/              CasesList, NewCase, CaseDetail
-    documents/          DocumentPage (any form), StandaloneList / StandaloneNew (GR-06, IM-08, TC-10), Archive
+    documents/          DocumentPage (any form), StandaloneList / StandaloneNew (GR-06, SE-11, IM-08, TC-10), Archive
     account/            Profile, Notifications
     reports/            Reports, Audit
     admin/              admin area (users, lookups, templates, system health)

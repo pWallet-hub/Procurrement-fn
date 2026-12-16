@@ -36,6 +36,7 @@ function documentParent(doc: { case_id: string | null; doc_type: string; request
   if (doc.case_id) return { to: `/cases/${doc.case_id}`, label: doc.request_no ? `case ${doc.request_no}` : 'the case' };
   const lists: Record<string, { to: string; label: string }> = {
     'GR-06': { to: '/requests', label: 'requests' },
+    'SE-11': { to: '/expenses', label: 'staff expense claims' },
     'IM-08': { to: '/memos', label: 'memos' },
     'TC-10': { to: '/travel', label: 'travel clearances' },
   };
